@@ -249,6 +249,53 @@
   ::-webkit-scrollbar{ width:9px; height:9px; }
   ::-webkit-scrollbar-thumb{ background:#d8d0b8; border-radius:6px; }
   ::-webkit-scrollbar-track{ background:transparent; }
+/* ===== Documentos e Edições ===== */
+.ed-topo{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:14px;}
+.ed-row{display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line);}
+.ed-row:last-child{border-bottom:none;}
+.ed-row .ed-info{flex:1; min-width:0;}
+.ed-row .ed-tit{font-weight:700; font-size:13.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ed-row .ed-sub{font-size:11.5px; color:var(--ink-soft);}
+.ed-grupo{margin-bottom:10px; border:1px solid var(--line); border-radius:10px; background:#fff;}
+.ed-grupo > summary{cursor:pointer; padding:10px 12px; font-weight:700; font-size:13px; color:var(--gold-dark);}
+.ed-cli-res{border:1px solid var(--line); border-radius:8px; max-height:190px; overflow-y:auto; margin-top:6px; background:#fff;}
+.ed-cli-item{padding:7px 10px; cursor:pointer; font-size:12.5px; border-bottom:1px solid var(--line);}
+.ed-cli-item:hover{background:#faf6ea;}
+.ed-chip{display:inline-flex; gap:8px; align-items:center; background:#f6ecd0; border:1px solid var(--gold-dark); border-radius:20px; padding:4px 10px; font-size:12.5px;}
+.ed-wrap{display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:14px; align-items:start;}
+.ed-wrap.sem-lateral{grid-template-columns:minmax(0,1fr);}
+@media (max-width:1100px){ .ed-wrap{grid-template-columns:minmax(0,1fr);} }
+.ed-tools{background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px; position:sticky; top:0; z-index:5; margin-bottom:8px;}
+.ed-tools .linha{display:flex; flex-wrap:wrap; gap:4px; align-items:center; margin-bottom:4px;}
+.ed-tools .linha:last-child{margin-bottom:0;}
+.ed-tools button, .ed-tools select{height:30px; border:1px solid var(--line); background:#fff; border-radius:6px; padding:0 8px; font-size:12.5px; cursor:pointer;}
+.ed-tools button:hover{background:#faf6ea;}
+.ed-tools select{padding:0 4px; max-width:150px;}
+.ed-tools .sep{width:1px; height:22px; background:var(--line); margin:0 4px;}
+.ed-tools input[type=color]{width:30px; height:30px; padding:0; border:1px solid var(--line); border-radius:6px; background:#fff; cursor:pointer;}
+.ed-area{background:#e9e6df; border:1px solid var(--line); border-radius:10px; padding:10px 0 24px; overflow:auto; max-height:calc(100vh - 250px);}
+.ed-zoom{width:21cm; margin:0 auto; transform-origin:top center;}
+.ed-regua{position:relative; width:21cm; height:22px; background:#fff; border:1px solid #cfcfcf; border-bottom:none; box-sizing:border-box; user-select:none; margin:0 auto;}
+.ed-regua .ticks{position:absolute; left:0; right:0; bottom:0; height:9px; background-image:linear-gradient(to right,#777 1px,transparent 1px),linear-gradient(to right,#bbb 1px,transparent 1px); background-size:37.795px 9px,18.8975px 5px; background-repeat:repeat-x; background-position:0 100%,0 100%;}
+.ed-regua .num{position:absolute; top:1px; font-size:9px; color:#555; transform:translateX(-50%);}
+.ed-regua .zona{position:absolute; top:0; bottom:0; background:#dedede; opacity:.85;}
+.ed-regua .alca{position:absolute; top:0; width:12px; height:22px; margin-left:-6px; cursor:ew-resize; z-index:2;}
+.ed-regua .alca::after{content:''; position:absolute; left:2px; bottom:0; width:0; height:0; border-left:4px solid transparent; border-right:4px solid transparent; border-top:9px solid #0b5cad;}
+.ed-pagina{width:21cm; min-height:29.7cm; box-sizing:border-box; background:#fff; margin:0 auto; box-shadow:0 2px 10px rgba(0,0,0,.25); outline:none; color:#000; word-wrap:break-word; overflow-wrap:anywhere;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(29.7cm - 2px), #d9d9d9 calc(29.7cm - 2px), #d9d9d9 29.7cm); background-origin:border-box;}
+.ed-pagina p{margin:0 0 0 0;}
+.ed-pagina h1{font-size:18pt; font-weight:700; margin:12pt 0 6pt;} .ed-pagina h2{font-size:15pt; font-weight:700; margin:10pt 0 5pt;} .ed-pagina h3{font-size:13pt; font-weight:700; margin:8pt 0 4pt;}
+.ed-pagina table{border-collapse:collapse;} .ed-pagina td, .ed-pagina th{vertical-align:top;}
+.ed-pagina img{max-width:100%;}
+.ed-pagina div[style*="page-break-after"]{border-top:1px dashed #9aa; margin:8pt 0;}
+.ed-status{display:flex; gap:16px; flex-wrap:wrap; font-size:11.5px; color:var(--ink-soft); margin-top:6px;}
+.ed-lateral{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; position:sticky; top:0;}
+.ed-lateral h4{margin:0 0 6px; font-size:13px;}
+.ed-campo-btn{display:inline-block; margin:2px 3px 2px 0; padding:3px 8px; border:1px solid var(--line); border-radius:14px; background:#fff; font-size:11.5px; cursor:pointer;}
+.ed-campo-btn:hover{background:#faf6ea;}
+#ed-conteudo .hint, .cd-tela .hint{font-size:12px; color:var(--ink-soft);}
+.ed-lateral code{font-size:11px;}
+@media print{ .ed-tools,.ed-lateral{display:none !important;} }
 </style>
 </head>
 <body>
@@ -606,6 +653,16 @@
       </div>
 
       <!-- ESTÁGIO (master/sócio/associado) -->
+      <!-- DOCUMENTOS E EDIÇÕES -->
+      <div class="page" id="page-editor">
+        <div class="section-head"><div><h2 id="ed-titulo-pagina">Documentos e Edições</h2><p id="ed-sub-pagina">Documentos do escritório e banco de petições, com editor de texto completo.</p></div></div>
+        <div class="pill-select" id="ed-tabs" style="margin-bottom:14px;">
+          <button class="fin-tab active" id="ed-tab-documentos" onclick="setEditorTab('documentos')">📄 Documentos</button>
+          <button class="fin-tab" id="ed-tab-peticoes" onclick="setEditorTab('peticoes')">⚖️ Petições</button>
+        </div>
+        <div id="ed-conteudo"></div>
+      </div>
+
       <div class="page" id="page-estagio">
         <div class="section-head"><div><h2>Estágio</h2><p>Delegue tarefas, acompanhe entregas e avalie o desempenho dos estagiários.</p></div>
           <div style="display:flex; gap:8px;">
@@ -1272,9 +1329,9 @@ const ICONS = {
   calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>',
 };
 const PAGES_BY_ROLE = {
-  master: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'usuarios',label:'Usuários',icon:'users'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'}, {id:'config',label:'Configurações',icon:'cog'} ],
-  socio: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'usuarios',label:'Usuários',icon:'users'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'} ],
-  associado: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'} ],
+  master: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'usuarios',label:'Usuários',icon:'users'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'editor',label:'Documentos e Edições',icon:'folder'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'}, {id:'config',label:'Configurações',icon:'cog'} ],
+  socio: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'usuarios',label:'Usuários',icon:'users'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'editor',label:'Documentos e Edições',icon:'folder'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'} ],
+  associado: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'clientes',label:'Clientes',icon:'user'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'financeiro',label:'Financeiro',icon:'money'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'editor',label:'Documentos e Edições',icon:'folder'}, {id:'agenda',label:'Agenda',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'estagio',label:'Estágio',icon:'grid'} ],
   estagiario: [ {id:'dashboard',label:'Painel',icon:'grid'}, {id:'processos',label:'Processos',icon:'folder'}, {id:'prazos',label:'Prazos',icon:'calendar'}, {id:'calculo',label:'Cálculo Jurídico',icon:'calc'}, {id:'djen',label:'DJEN',icon:'bell'}, {id:'lembretes',label:'Lembretes',icon:'bell'}, {id:'delegacoes',label:'Delegações',icon:'folder'}, {id:'score',label:'Supervisão',icon:'grid'} ],
   cliente: [ {id:'meus-processos',label:'Meus processos',icon:'folder'}, {id:'agendar-cliente',label:'Agendar visita',icon:'calendar'}, {id:'mensagens',label:'Mensagens',icon:'msg'} ],
 };
@@ -1288,9 +1345,17 @@ const SUBMENU_MAP = {
     { label:'Honorários', acao:"setFinTab('honorarios')", alvo:'fin-honorarios' },
     { label:'Despesas', acao:"setFinTab('despesas')", alvo:'fin-despesas' },
   ],
+  calculo: [
+    { label:'Contador de dias', acao:"selecionarCategoriaCalculo('contador')", alvo:'calculo-conteudo' },
+    { label:'Calculadoras', acao:"selecionarCategoriaCalculo('nucleo')", alvo:'calculo-conteudo' },
+  ],
   prazos: [
     { label:'Prazos', acao:"setPrazoSecaoTab('prazos')", alvo:'prazos-sub-prazos' },
     { label:'Audiências', acao:"setPrazoSecaoTab('audiencias')", alvo:'prazos-sub-audiencias' },
+  ],
+  editor: [
+    { label:'Documentos', acao:"setEditorTab('documentos')", alvo:'ed-conteudo' },
+    { label:'Petições', acao:"setEditorTab('peticoes')", alvo:'ed-conteudo' },
   ],
   djen: [
     { label:'Buscar no DJEN', acao:"setDjenTab('buscar')", alvo:'djen-painel-buscar' },
@@ -1344,6 +1409,7 @@ function goPage(id){
   document.getElementById('page-title').textContent = p? p.label : '';
   if(id==='agenda-pessoal') renderAgendaPessoalPage();
   if(id==='djen') renderDjenPage();
+  if(id==='editor') renderEditorPage();
   if(id==='agenda') renderAgendaPage();
   if(id==='agendar-cliente') renderAgendarCliente();
   if(id==='mensagens') renderMensagens();
@@ -2005,6 +2071,7 @@ function renderClientes(){
         <button class="icon-btn" onclick="openClienteForm('${c.id}')" title="Editar">✎</button>
         <button class="icon-btn" onclick="openProcuracaoForm('${c.id}')" title="Imprimir procuração">📜</button>
         <button class="icon-btn" onclick="openContratoForm('${c.id}')" title="Imprimir contrato">📄</button>
+        <button class="icon-btn" onclick="openTermoInssForm('${c.id}')" title="Termo de representação do INSS">🏛</button>
         <button class="icon-btn danger" onclick="deleteCliente('${c.id}')" title="Excluir">🗑</button>
       </div></td>
     </tr>`).join('');
@@ -2014,7 +2081,8 @@ function renderClientes(){
    PROCESSOS (com vínculo de associado + split + honorário)
    ============================================================ */
 function clienteOptionsProc(selected){
-  return '<option value="">— selecione —</option>' + meusClientes().map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${escapeHtml(c.nome)}</option>`).join('');
+  const ordenados = meusClientes().slice().sort((a,b)=>(a.nome||'').localeCompare(b.nome||'','pt-BR',{sensitivity:'base'}));
+  return '<option value="">— selecione —</option>' + ordenados.map(c=>`<option value="${c.id}" data-busca="${escapeHtml(onlyDigits(c.cpf))}" ${c.id===selected?'selected':''}>${escapeHtml(c.nome)}</option>`).join('');
 }
 function associadoOptionsProc(selected){
   const list = DB.usuarios.filter(u=>u.tipo==='associado'||u.tipo==='socio');
@@ -2039,28 +2107,130 @@ function dispararImpressao(){
   window.print();
   setTimeout(restaurar, 3000);
 }
-const TIPOS_ACAO = [
-  'Ação de Divórcio Consensual','Ação de Divórcio Litigioso','Ação de Alimentos','Ação de Guarda',
-  'Ação de Investigação de Paternidade','Inventário','Arrolamento de Bens','Ação de Cobrança',
-  'Ação de Indenização por Danos Morais','Ação de Indenização por Danos Materiais','Ação Revisional de Contrato',
-  'Ação de Busca e Apreensão','Ação Trabalhista','Ação Previdenciária (INSS)','Mandado de Segurança',
-  'Habeas Corpus','Ação Penal','Execução Fiscal','Ação de Execução de Título Extrajudicial',
-  'Ação de Usucapião','Ação Possessória','Ação de Despejo','Ação Consumerista','Ação de Interdição',
-  'Ação de Retificação de Registro Civil','Ação Declaratória','Ação Cautelar','Consultoria Extrajudicial'
-];
+const TIPOS_ACAO_POR_AREA = {
+  'Cível — Procedimentos e tutelas': [
+    'Ação de Cobrança','Ação Monitória','Ação de Execução de Título Extrajudicial','Cumprimento de Sentença','Cumprimento Provisório de Sentença',
+    'Ação Declaratória','Ação Declaratória de Inexistência de Débito','Ação Declaratória de Nulidade de Cláusula Contratual','Ação Constitutiva','Ação Condenatória',
+    'Ação Cautelar','Tutela Cautelar Antecedente','Tutela de Urgência Antecedente','Tutela de Evidência','Produção Antecipada de Provas','Exibição de Documento ou Coisa',
+    'Ação de Prestação de Contas','Ação de Obrigação de Fazer','Ação de Obrigação de Não Fazer','Ação de Obrigação de Fazer com Pedido de Tutela de Urgência',
+    'Ação de Consignação em Pagamento','Ação de Dar Coisa Certa','Ação Anulatória de Negócio Jurídico','Ação Anulatória de Débito','Ação Rescisória',
+    'Ação de Reparação de Danos','Ação de Indenização por Danos Morais','Ação de Indenização por Danos Materiais','Ação de Indenização por Danos Morais e Materiais',
+    'Ação de Indenização por Lucros Cessantes','Ação de Indenização por Acidente de Trânsito','Ação de Indenização por Erro Médico','Ação de Indenização por Negativação Indevida',
+    'Ação Revisional de Contrato','Ação Revisional de Juros Bancários','Ação de Rescisão Contratual','Ação de Resolução de Contrato','Ação de Adjudicação Compulsória',
+    'Ação de Dissolução de Sociedade','Ação de Apuração de Haveres','Ação de Prestação de Contas Societárias','Embargos de Terceiro','Embargos à Execução','Embargos à Monitória',
+    'Impugnação ao Cumprimento de Sentença','Exceção de Pré-Executividade','Oposição','Denunciação da Lide','Chamamento ao Processo','Incidente de Desconsideração da Personalidade Jurídica',
+    'Ação de Usucapião','Usucapião Extrajudicial','Usucapião Familiar','Ação Possessória','Ação de Reintegração de Posse','Ação de Manutenção de Posse','Interdito Proibitório',
+    'Ação de Imissão na Posse','Ação Reivindicatória','Ação Demarcatória','Ação de Divisão de Terras','Ação de Nunciação de Obra Nova','Ação de Retificação de Área',
+    'Ação de Despejo','Ação de Despejo por Falta de Pagamento','Ação Renovatória de Locação','Ação Revisional de Aluguel','Ação de Consignação de Aluguéis','Ação de Cobrança de Aluguéis',
+    'Ação de Cobrança de Cotas Condominiais','Ação de Busca e Apreensão','Ação de Busca e Apreensão de Veículo (Alienação Fiduciária)','Ação de Execução Hipotecária','Ação de Depósito',
+    'Notificação Judicial','Interpelação Judicial','Protesto Judicial','Alvará Judicial','Jurisdição Voluntária','Homologação de Acordo Extrajudicial','Homologação de Sentença Estrangeira',
+    'Ação de Cobrança de Seguro','Ação de Cobrança de Seguro DPVAT','Ação Securitária','Ação de Cobrança de Honorários Advocatícios','Ação de Execução de Honorários Advocatícios',
+    'Ação de Retificação de Registro Imobiliário','Ação de Cancelamento de Protesto','Ação de Cancelamento de Registro','Ação de Sustação de Protesto',
+  ],
+  'Consumidor': [
+    'Ação Consumerista','Ação de Indenização por Vício do Produto','Ação de Indenização por Fato do Serviço','Ação de Repetição de Indébito','Ação de Repetição de Indébito em Dobro',
+    'Ação contra Operadora de Telefonia','Ação contra Companhia Aérea (Extravio de Bagagem)','Ação contra Companhia Aérea (Cancelamento de Voo)','Ação contra Banco (Desconto Indevido em Conta)',
+    'Ação contra Banco (Empréstimo Consignado Não Contratado)','Ação de Revisão de Empréstimo Consignado','Ação contra Plano de Saúde','Ação de Cobertura de Procedimento Médico',
+    'Ação de Cancelamento Unilateral de Plano de Saúde','Ação contra Concessionária de Energia Elétrica','Ação contra Concessionária de Água e Esgoto','Ação de Cancelamento de Contrato com Multa Abusiva',
+    'Ação de Restituição de Valores (Rescisão de Compra de Imóvel)','Ação de Atraso na Entrega de Imóvel','Ação contra Construtora','Ação de Exclusão de Cadastro Restritivo (SPC/Serasa)',
+    'Ação de Fraude Bancária (Golpe)','Ação de Cartão de Crédito (Cobrança Indevida)','Ação contra Loja Virtual / Marketplace','Ação de Cobrança de Seguro de Vida',
+    'Ação de Superendividamento (Repactuação de Dívidas)',
+  ],
+  'Família e Sucessões': [
+    'Ação de Divórcio Consensual','Ação de Divórcio Litigioso','Divórcio Extrajudicial','Ação de Reconhecimento e Dissolução de União Estável','Ação de Reconhecimento de União Estável Post Mortem',
+    'Ação de Alimentos','Ação de Alimentos Gravídicos','Ação de Execução de Alimentos (Rito da Prisão)','Ação de Execução de Alimentos (Rito da Penhora)','Ação Revisional de Alimentos',
+    'Ação de Exoneração de Alimentos','Ação de Guarda','Ação de Regulamentação de Convivência (Visitas)','Ação de Modificação de Guarda','Ação de Guarda Compartilhada','Ação de Adoção',
+    'Ação de Investigação de Paternidade','Ação de Investigação de Paternidade c/c Alimentos','Ação Negatória de Paternidade','Ação de Reconhecimento de Paternidade Socioafetiva',
+    'Ação de Interdição / Curatela','Ação de Tomada de Decisão Apoiada','Ação de Retificação de Registro Civil','Ação de Alteração de Nome','Ação de Alteração de Gênero no Registro Civil',
+    'Ação de Partilha de Bens','Ação de Sobrepartilha','Ação de Anulação de Casamento','Ação de Separação de Corpos','Medida Protetiva de Urgência (Lei Maria da Penha)',
+    'Ação de Alienação Parental','Ação de Suprimento de Consentimento','Inventário','Inventário Judicial','Inventário Extrajudicial','Arrolamento de Bens','Arrolamento Sumário','Alvará Judicial para Levantamento de Valores',
+    'Ação de Petição de Herança','Ação de Nulidade de Partilha','Ação de Anulação de Testamento','Abertura, Registro e Cumprimento de Testamento','Ação de Sonegados','Ação de Remoção de Inventariante',
+    'Ação de Prestação de Contas (Inventariante)','Testamento / Planejamento Sucessório','Ação de Curatela Provisória','Ação de Ausência (Declaração de Ausência)',
+  ],
+  'Trabalhista': [
+    'Ação Trabalhista','Reclamação Trabalhista','Reclamação Trabalhista (Rito Sumaríssimo)','Ação de Reconhecimento de Vínculo Empregatício','Ação de Horas Extras','Ação de Adicional de Insalubridade',
+    'Ação de Adicional de Periculosidade','Ação de Equiparação Salarial','Ação de Desvio de Função','Ação de Verbas Rescisórias','Ação de Rescisão Indireta','Ação de Reversão de Justa Causa',
+    'Ação de Assédio Moral','Ação de Indenização por Acidente de Trabalho','Ação de Indenização por Doença Ocupacional','Ação de Estabilidade Provisória (Gestante / Acidentária)','Ação de Dano Moral Trabalhista',
+    'Ação de Diferenças de FGTS','Ação de Cobrança de Comissões','Ação de Reintegração ao Emprego','Ação de Consignação em Pagamento Trabalhista','Ação de Execução Trabalhista','Ação de Cumprimento (Sindicato)',
+    'Inquérito para Apuração de Falta Grave','Ação Rescisória Trabalhista','Mandado de Segurança Trabalhista','Homologação de Acordo Extrajudicial Trabalhista','Ação Civil Pública Trabalhista',
+  ],
+  'Previdenciário e Assistencial': [
+    'Ação Previdenciária (INSS)','Aposentadoria por Idade Urbana','Aposentadoria por Idade Rural','Aposentadoria por Idade Híbrida','Aposentadoria por Tempo de Contribuição','Aposentadoria Especial',
+    'Aposentadoria por Invalidez / Incapacidade Permanente','Aposentadoria da Pessoa com Deficiência','Auxílio por Incapacidade Temporária (Auxílio-Doença)','Restabelecimento de Auxílio por Incapacidade Temporária',
+    'Auxílio-Acidente','Pensão por Morte','Auxílio-Reclusão','Salário-Maternidade','Benefício Assistencial (BPC/LOAS) — Idoso','Benefício Assistencial (BPC/LOAS) — Pessoa com Deficiência',
+    'Revisão de Benefício Previdenciário','Revisão da Vida Toda','Revisão do Teto (EC 20/98 e EC 41/03)','Averbação de Tempo de Serviço / Atividade Rural','Reconhecimento de Tempo Especial',
+    'Retificação de CNIS','Desaposentação / Reaposentação','Mandado de Segurança Previdenciário (Mora do INSS)','Ação de Concessão de Benefício c/c Pagamento de Atrasados','Cumprimento de Sentença Previdenciário (RPV / Precatório)',
+    'Ação contra Regime Próprio de Previdência (RPPS)','Aposentadoria de Servidor Público (RPPS)','Pensão por Morte de Servidor Público','Abono de Permanência','Ação de Cobrança de Atrasados de Benefício',
+  ],
+  'Administrativo e Servidor Público': [
+    'Mandado de Segurança','Mandado de Segurança Coletivo','Mandado de Segurança por Mora Administrativa','Mandado de Segurança (Direito Líquido e Certo — Servidor)','Mandado de Injunção',
+    'Habeas Data','Ação Popular','Ação Civil Pública','Ação de Improbidade Administrativa (Defesa)','Ação contra a Fazenda Pública','Ação de Cobrança contra a Fazenda Pública',
+    'Ação de Progressão Funcional (Servidor)','Ação de Mudança de Nível / Promoção Funcional (Servidor)','Ação de Retroativos de Gratificação (Servidor)','Ação de Incorporação de Gratificação (Servidor)',
+    'Ação de Adicional de Insalubridade (Servidor)','Ação de Enquadramento Funcional','Ação de Reintegração de Servidor','Ação de Nomeação de Aprovado em Concurso Público','Ação de Concurso Público (Anulação de Questão / Eliminação)',
+    'Ação de Desapropriação','Ação de Desapropriação Indireta','Ação de Responsabilidade Civil do Estado','Ação de Reajuste / Revisão Geral Anual (Servidor)','Ação de Licença-Prêmio / Conversão em Pecúnia',
+    'Ação de Piso Salarial do Magistério','Ação de Piso Salarial da Enfermagem','Ação de Fornecimento de Medicamento (Direito à Saúde)','Ação de Internação / Tratamento de Saúde (SUS)','Ação de Vaga em Creche / Escola',
+    'Ação de Licitação / Contratos Administrativos','Ação de Obrigação de Fazer contra o Município','Ação Anulatória de Ato Administrativo','Cumprimento de Sentença contra a Fazenda (RPV)','Precatório',
+  ],
+  'Tributário e Empresarial': [
+    'Execução Fiscal','Embargos à Execução Fiscal','Exceção de Pré-Executividade (Execução Fiscal)','Ação Anulatória de Débito Fiscal','Ação Declaratória de Inexistência de Relação Jurídico-Tributária',
+    'Ação de Repetição de Indébito Tributário','Mandado de Segurança Tributário','Ação de Compensação Tributária','Ação de Consignação em Pagamento Tributária','Medida Cautelar Fiscal','Ação de Isenção de Imposto de Renda',
+    'Ação de Restituição de Imposto de Renda','Ação de Isenção de IPVA / IPI (PcD)','Recuperação Judicial','Falência','Pedido de Falência','Habilitação de Crédito','Ação de Dissolução Parcial de Sociedade',
+    'Ação de Exclusão de Sócio','Ação de Registro / Alteração Societária','Ação de Propriedade Industrial (Marcas e Patentes)','Ação de Concorrência Desleal','Execução de Cédula de Crédito Bancário',
+    'Execução de Cheque','Execução de Duplicata','Execução de Nota Promissória','Ação Cambial',
+  ],
+  'Penal e Execução Penal': [
+    'Ação Penal','Ação Penal Privada','Habeas Corpus','Relaxamento de Prisão','Revogação de Prisão Preventiva','Liberdade Provisória','Resposta à Acusação','Defesa em Inquérito Policial',
+    'Queixa-Crime','Revisão Criminal','Execução Penal','Progressão de Regime','Livramento Condicional','Indulto / Comutação de Pena','Remição de Pena','Unificação de Penas','Medidas Protetivas (Lei Maria da Penha)',
+    'Restituição de Coisas Apreendidas','Incidente de Insanidade Mental','Acordo de Não Persecução Penal','Suspensão Condicional do Processo','Defesa no Tribunal do Júri','Apelação Criminal','Recurso em Sentido Estrito',
+    'Agravo em Execução Penal','Interceptação / Quebra de Sigilo (Defesa)','Crimes de Trânsito (Defesa)','Crimes contra a Honra (Calúnia, Injúria, Difamação)',
+  ],
+  'Juizados Especiais': [
+    'Ação no Juizado Especial Cível','Ação no Juizado Especial da Fazenda Pública','Ação no Juizado Especial Federal','Recurso Inominado','Embargos de Declaração (Juizado)','Cumprimento de Sentença (Juizado)',
+    'Execução de Título Extrajudicial (Juizado)','Ação de Pequenas Causas — Cobrança','Ação de Pequenas Causas — Indenização',
+  ],
+  'Imobiliário e Condominial': [
+    'Ação de Adjudicação Compulsória','Ação de Rescisão de Compra e Venda de Imóvel','Ação de Distrato Imobiliário (Restituição)','Ação de Regularização de Imóvel / Registro','Ação de Averbação de Construção',
+    'Ação de Usucapião Especial Urbana','Ação de Usucapião Especial Rural','Ação de Usucapião Extraordinária','Ação de Servidão de Passagem','Ação de Extinção de Condomínio','Ação de Cobrança de Taxa Condominial',
+    'Ação de Anulação de Assembleia Condominial','Ação de Locação (Geral)','Despejo para Uso Próprio','Ação de Fraude à Execução / Fraude contra Credores (Pauliana)',
+  ],
+  'Ambiental, Agrário e Outros': [
+    'Ação Civil Pública Ambiental','Ação de Reparação de Dano Ambiental','Defesa em Auto de Infração Ambiental','Ação de Regularização Fundiária','Ação de Retificação de Área Rural','Ação de Desapropriação para Reforma Agrária',
+    'Ação de Arrendamento Rural','Ação de Parceria Agrícola','Ação de Direito Autoral','Ação de Direito de Imagem','Ação de Proteção de Dados (LGPD)','Ação contra Provedor de Internet (Remoção de Conteúdo)',
+    'Ação de Responsabilidade Civil Digital','Ação de Direito Desportivo','Ação de Direito Eleitoral (Defesa)','Ação de Direito Militar','Ação de Direito Marítimo','Ação de Direito Aeronáutico',
+  ],
+  'Extrajudicial e Consultoria': [
+    'Consultoria Extrajudicial','Parecer Jurídico','Elaboração / Revisão de Contrato','Notificação Extrajudicial','Negociação / Mediação Extrajudicial','Arbitragem','Conciliação / Mediação','Defesa Administrativa',
+    'Recurso Administrativo (INSS / CRPS)','Processo Administrativo Disciplinar (Defesa)','Regularização de Documentação','Assessoria Jurídica Empresarial (Contencioso)','Assessoria Jurídica Empresarial (Consultivo)',
+    'Due Diligence','Planejamento Tributário','Planejamento Sucessório','Planejamento Previdenciário',
+  ],
+};
+const TIPOS_ACAO = Array.from(new Set(Object.values(TIPOS_ACAO_POR_AREA).flat())).sort((a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'}));
 function renderTiposAcaoPills(selected){
   const box = document.getElementById('pf-tipo-pills'); if(!box) return;
-  box.innerHTML = TIPOS_ACAO.map(t=>`<button type="button" class="${t===selected?'active':''}" onclick="selecionarTipoAcao('${t.replace(/'/g,"\\'")}')">${t}</button>`).join('');
+  box.innerHTML = TIPOS_ACAO.map((t,i)=>`<button type="button" data-i="${i}" class="${t===selected?'active':''}" onclick="selecionarTipoAcaoPorIndice(${i})">${escapeHtml(t)}</button>`).join('');
 }
+function selecionarTipoAcaoPorIndice(i){ selecionarTipoAcao(TIPOS_ACAO[i]); }
 function selecionarTipoAcao(valor){
   document.getElementById('pf-tipo').value = valor;
   renderTiposAcaoPills(valor);
+  filtrarTiposAcao();
 }
 function filtrarTiposAcao(){
-  const q = document.getElementById('pf-tipo').value.toLowerCase();
+  const q = normalizarBusca(document.getElementById('pf-tipo').value);
+  const palavras = q.split(/\s+/).filter(Boolean);
+  let visiveis = 0;
   document.querySelectorAll('#pf-tipo-pills button').forEach(btn=>{
-    btn.style.display = btn.textContent.toLowerCase().includes(q) ? 'inline-block' : 'none';
+    const ok = palavras.every(w=>normalizarBusca(btn.textContent).includes(w));
+    btn.style.display = ok ? 'inline-block' : 'none';
+    if(ok) visiveis++;
   });
+  const info = document.getElementById('pf-tipo-info');
+  if(info) info.textContent = palavras.length ? (visiveis ? visiveis+' tipo(s) encontrado(s) — Enter escolhe o primeiro; se não houver o que procura, o texto digitado vale como tipo de ação.' : 'Nenhum tipo na lista — o texto digitado será usado como tipo de ação.') : '';
+}
+function escolherPrimeiroTipoAcao(){
+  const primeiro = Array.from(document.querySelectorAll('#pf-tipo-pills button')).find(b=>b.style.display!=='none');
+  const q = document.getElementById('pf-tipo').value.trim();
+  if(primeiro && q) selecionarTipoAcaoPorIndice(Number(primeiro.dataset.i));
 }
 function idsProfissionaisRegistro(r){
   if(Array.isArray(r.profissionaisIds) && r.profissionaisIds.length) return r.profissionaisIds;
@@ -2097,7 +2267,7 @@ function validarProfissionaisSelecionados(ids){
   return true;
 }
 function openProcessoForm(id){
-  const p = id ? DB.processos.find(x=>x.id===id) : {numero:'',clienteId:'',tipo:'',vara:'',status:'andamento',obs:'', profissionaisIds:[], splitTipo:'nenhum', honorarioValor:'', formaPagamento:'avista_dinheiro'};
+  const p = id ? DB.processos.find(x=>x.id===id) : {numero:'',clienteId:'',tipo:'',vara:'',status:'andamento',obs:'', profissionaisIds:[], splitTipo:'nenhum', honorarioValor:'', honorarioTipo:'fixo', honorarioExitoPerc:null, formaPagamento:'avista_dinheiro'};
   const honorarioExistente = id ? DB.honorarios.find(h=>h.processoId===id && h.origemProcesso) : null;
   const idsAtuais = idsProfissionaisRegistro(p);
   const honorarioSecao = podeDefinirHonorario() ? `
@@ -2112,24 +2282,35 @@ function openProcessoForm(id){
           <option value="dois_associados_50_50" ${p.splitTipo==='dois_associados_50_50'?'selected':''}>Profissionais selecionados dividem 100% igualmente</option>
       </select></div>
       <div class="field" id="pf-profissionais-box"><label>Profissional(is) vinculado(s)</label>${profissionaisSelecaoHtml(idsAtuais)}</div>
-      <div class="field"><label>Valor do honorário</label><input type="number" step="0.01" id="pf-valor" value="${p.honorarioValor}" oninput="atualizarPreviewPagamentoProcesso()"></div>
+      <div class="field"><label>Modalidade do honorário</label><select id="pf-hon-tipo" onchange="atualizarPreviewPagamentoProcesso()">
+        <option value="fixo" ${(p.honorarioTipo||'fixo')==='fixo'?'selected':''}>Valor fixo</option>
+        <option value="exito" ${p.honorarioTipo==='exito'?'selected':''}>Somente êxito (porcentagem)</option>
+        <option value="misto" ${p.honorarioTipo==='misto'?'selected':''}>Valor fixo + êxito (porcentagem)</option>
+      </select></div>
+      <div class="field-row">
+        <div class="field" id="pf-valor-box"><label>Valor do honorário (R$)</label><input type="number" step="0.01" id="pf-valor" value="${p.honorarioValor!=null?p.honorarioValor:''}" oninput="atualizarPreviewPagamentoProcesso()"></div>
+        <div class="field" id="pf-exito-box"><label>Honorário de êxito (%)${ajuda('Porcentagem sobre o proveito econômico obtido ao final da ação. Só é devida se houver êxito; por isso não gera parcelas no financeiro.')}</label><input type="number" step="0.01" min="0" max="100" id="pf-exito-perc" value="${p.honorarioExitoPerc!=null?p.honorarioExitoPerc:''}" placeholder="Ex: 30"></div>
+      </div>
+      <div id="pf-pagto-bloco">
       <div class="field"><label>Forma de pagamento</label><select id="pf-forma" onchange="atualizarPreviewPagamentoProcesso()">
         <option value="avista_dinheiro" ${p.formaPagamento==='avista_dinheiro'?'selected':''}>À vista (dinheiro/PIX)</option>
         <option value="parcelado_dinheiro" ${p.formaPagamento==='parcelado_dinheiro'?'selected':''}>Parcelado (dinheiro/PIX)</option>
         <option value="cartao" ${p.formaPagamento==='cartao'?'selected':''}>Cartão de crédito (parcelas informadas pela operadora)</option>
       </select></div>
       <div id="pf-pagamento-detalhe"></div>
+      </div>
       ${honorarioExistente? `<div class="hint">Este processo já tem pagamentos registrados. Se você não mudar o valor/forma de pagamento, o controle de parcelas já pagas será mantido.</div>` : ''}
     </fieldset>
   ` : '';
   const body = `
     <div class="field-row">
       <div class="field"><label>Nº do processo</label><input id="pf-numero" value="${escapeHtml(p.numero)}" placeholder="0000000-00.0000.0.00.0000"></div>
-      <div class="field"><label>Cliente</label><select id="pf-cliente">${clienteOptionsProc(p.clienteId)}</select></div>
+      <div class="field"><label>Cliente</label><input type="search" placeholder="🔎 Digite o nome ou CPF do cliente..." oninput="filtrarSelect(this,'pf-cliente')" style="margin-bottom:6px;"><span class="filtro-info hint" style="display:block; margin:-2px 0 4px;"></span><select id="pf-cliente">${clienteOptionsProc(p.clienteId)}</select></div>
     </div>
     <div class="field">
       <label>Tipo de ação</label>
-      <input id="pf-tipo" value="${escapeHtml(p.tipo)}" placeholder="Digite para buscar ou clique abaixo" oninput="filtrarTiposAcao()">
+      <input id="pf-tipo" value="${escapeHtml(p.tipo)}" list="pf-tipo-lista" autocomplete="off" placeholder="Digite para buscar (ex.: divórcio, mandado, aposentadoria, usucapião...)" oninput="filtrarTiposAcao()" onkeydown="if(event.key==='Enter'){event.preventDefault();escolherPrimeiroTipoAcao();}"><datalist id="pf-tipo-lista">${TIPOS_ACAO.map(t=>`<option value="${escapeHtml(t)}"></option>`).join('')}</datalist>
+      <div class="hint" id="pf-tipo-info" style="margin-top:4px;"></div>
       <div class="pill-select" id="pf-tipo-pills" style="margin-top:8px; max-height:120px; overflow-y:auto;"></div>
     </div>
     <div class="field"><label>Vara / Tribunal</label><input id="pf-vara" value="${escapeHtml(p.vara)}"></div>
@@ -2149,7 +2330,13 @@ function openProcessoForm(id){
     const data = { numero, clienteId, tipo: document.getElementById('pf-tipo').value.trim(), vara: document.getElementById('pf-vara').value.trim(), status: document.getElementById('pf-status').value, obs: document.getElementById('pf-obs').value.trim() };
     let honorarioPayload = null;
     if(podeDefinirHonorario()){
-      const valor = parseFloat(document.getElementById('pf-valor').value)||0;
+      const tipoHon = document.getElementById('pf-hon-tipo').value;
+      const percExito = parseFloat(document.getElementById('pf-exito-perc').value);
+      if(tipoHon!=='fixo' && !(percExito>0 && percExito<=100)){ showToast('Informe a porcentagem de êxito (entre 0 e 100).'); return; }
+      const valor = tipoHon==='exito' ? 0 : (parseFloat(document.getElementById('pf-valor').value)||0);
+      if(tipoHon==='misto' && !(valor>0)){ showToast('Informe o valor fixo do honorário (ou escolha "Somente êxito").'); return; }
+      data.honorarioTipo = tipoHon;
+      data.honorarioExitoPerc = tipoHon==='fixo' ? null : percExito;
       data.splitTipo = document.getElementById('pf-split').value;
       data.profissionaisIds = data.splitTipo==='nenhum' ? [] : lerProfissionaisSelecionados();
       if(data.profissionaisIds.length && !validarProfissionaisSelecionados(data.profissionaisIds)) return;
@@ -2182,7 +2369,7 @@ function openProcessoForm(id){
   if(podeDefinirHonorario()) setTimeout(()=>atualizarPreviewPagamentoProcesso(honorarioExistente), 0);
 }
 function montarHonorarioDoProcesso(data, honorarioExistente){
-  const descricao = 'Honorários — '+(data.tipo||'processo '+data.numero);
+  const descricao = 'Honorários — '+(data.tipo||'processo '+data.numero)+(data.honorarioTipo==='misto' && data.honorarioExitoPerc ? ' (+ '+String(data.honorarioExitoPerc).replace('.',',')+'% de êxito)' : '');
   const base = { descricao, valorTotal:data.honorarioValor, profissionaisIds:data.profissionaisIds||[], associadoId:data.associadoId||null, associadoId2:data.associadoId2||null, splitTipo:data.splitTipo, repasseStatus:'pendente', repasseConfirmadoEm:null };
   let novoHonorario;
   if(data.formaPagamento==='avista_dinheiro'){
@@ -2219,8 +2406,14 @@ function montarHonorarioDoProcesso(data, honorarioExistente){
   return novoHonorario;
 }
 function atualizarPreviewPagamentoProcesso(honorarioExistente){
+  const tipoHon = document.getElementById('pf-hon-tipo') ? document.getElementById('pf-hon-tipo').value : 'fixo';
+  const vb = document.getElementById('pf-valor-box'), eb = document.getElementById('pf-exito-box'), pb = document.getElementById('pf-pagto-bloco');
+  if(vb) vb.style.display = tipoHon==='exito' ? 'none' : '';
+  if(eb) eb.style.display = tipoHon==='fixo' ? 'none' : '';
+  if(pb) pb.style.display = tipoHon==='exito' ? 'none' : '';
   const profBox = document.getElementById('pf-profissionais-box');
   if(profBox) profBox.style.display = document.getElementById('pf-split').value==='nenhum' ? 'none' : 'block';
+  if(tipoHon==='exito') return;
   const forma = document.getElementById('pf-forma').value;
   const box = document.getElementById('pf-pagamento-detalhe');
   const valor = parseFloat(document.getElementById('pf-valor').value)||0;
@@ -2346,9 +2539,9 @@ function renderProcessos(){
 /* ============================================================
    PRAZOS (mesma lógica anterior, adaptada a papéis)
    ============================================================ */
-function processoOptionsPrazo(selected){
+function processoOptionsPrazo(selected, comTipo){
   const cpfDe = (id)=>{ const c=(DB.clientes||[]).find(x=>x.id===id); return c? onlyDigits(c.cpf) : ''; };
-  return '<option value="">— nenhum —</option>' + meusProcessosVisiveis().map(p=>`<option value="${p.id}" data-busca="${escapeHtml(cpfDe(p.clienteId)+' '+(p.tipo||'')+' '+(p.vara||''))}" ${p.id===selected?'selected':''}>${escapeHtml(p.numero)} — ${escapeHtml(clienteNome(p.clienteId))}</option>`).join('');
+  return '<option value="">— nenhum —</option>' + meusProcessosVisiveis().map(p=>`<option value="${p.id}" data-busca="${escapeHtml(cpfDe(p.clienteId)+' '+(p.tipo||'')+' '+(p.vara||''))}" ${p.id===selected?'selected':''}>${escapeHtml(p.numero)} — ${escapeHtml(clienteNome(p.clienteId))}${comTipo && p.tipo ? ' — '+escapeHtml(p.tipo) : ''}</option>`).join('');
 }
 function somarDiasCorridos(iso, dias){ const d = new Date(iso+'T00:00:00'); d.setDate(d.getDate()+dias); return d.toISOString().slice(0,10); }
 function somarDiasUteis(iso, dias){
@@ -2535,7 +2728,7 @@ async function renderPrazos(){
 function openAudienciaForm(id){
   const a = id ? DB.audiencias.find(x=>x.id===id) : {processoId:'',data:todayISO(),hora:'09:00',local:'',obs:'',status:'agendada',alertaDias:2};
   const body = `
-    <div class="field"><label>Processo</label><select id="af-processo">${processoOptionsPrazo(a.processoId)}</select></div>
+    <div class="field"><label>Processo</label>${campoFiltroSelect('af-processo')}<select id="af-processo">${processoOptionsPrazo(a.processoId, true)}</select></div>
     <div class="field-row">
       <div class="field"><label>Data</label><input type="date" id="af-data" value="${a.data}"></div>
       <div class="field"><label>Horário</label><input type="time" id="af-hora" value="${a.hora}"></div>
@@ -3478,10 +3671,992 @@ function renderResultadoAposentadoria(r){
     ${renderMemoriaCorrecaoHtml(r.memoriaCorrecao, 'aposentadoria')}`;
 }
 
+/* ============================================================
+   DOCUMENTOS E EDIÇÕES — documentos, banco de petições e editor de texto
+   ============================================================ */
+const ED_FONTES = ['Times New Roman','Arial','Calibri','Cambria','Georgia','Verdana','Tahoma','Garamond','Book Antiqua','Century Gothic','Trebuchet MS','Courier New'];
+const ED_TAMANHOS = [8,9,10,10.5,11,12,13,14,16,18,20,22,24,26,28,36,48,72];
+const ED_MARGENS = { abnt:{esq:3,dir:2,sup:3,inf:2,n:'ABNT (esq 3 · dir 2 · sup 3 · inf 2 cm)'}, normal:{esq:2.5,dir:2.5,sup:2.5,inf:2.5,n:'Normal (2,5 cm)'}, estreita:{esq:1.27,dir:1.27,sup:1.27,inf:1.27,n:'Estreita (1,27 cm)'}, larga:{esq:3.17,dir:3.17,sup:2.54,inf:2.54,n:'Larga (3,17 / 2,54 cm)'} };
+const ED_CAMPOS = [
+  ['nome','Nome do cliente'],['qualificacao','Qualificação completa (já inclui o nome)'],['cpf','CPF'],['rg','RG'],['nacionalidade','Nacionalidade'],['estado_civil','Estado civil'],['profissao','Profissão'],
+  ['data_nascimento','Data de nascimento'],['endereco','Endereço completo'],['cep','CEP'],['cidade','Cidade'],['uf','UF'],['telefone','Telefone / celular'],['email','E-mail'],
+  ['processo_numero','Nº do processo'],['vara','Vara / Tribunal'],['tipo_acao','Tipo de ação'],
+  ['advogado_nome','Advogado(a) (você)'],['advogado_oab','OAB do(a) advogado(a)'],['data_hoje','Data de hoje (por extenso)'],['data_hoje_curta','Data de hoje (dd/mm/aaaa)'],['cidade_escritorio','Cidade do escritório'],
+  ['fatos','Fatos (petição)'],['pedidos','Pedidos (petição)'],['valor_causa','Valor da causa'],['valor_causa_extenso','Valor da causa por extenso'],
+];
+let ED = { aba:'documentos', visao:'home', cfg:null, lista:{documentos:[], peticoes:[]}, clienteSel:'', processoSel:'', busca:'', filtro:'', doc:null, sujo:false, zoom:100, range:null, htmlBase:'', preenchidoCom:'', avisos:[], carregou:false };
+const edKind = ()=> ED.aba==='peticoes' ? 'peticao' : 'documento';
+const edAreaDeEdicao = ()=> document.getElementById('ed-pagina');
+
+async function renderEditorPage(){
+  if(!ED.cfg){ try{ ED.cfg = await apiFetch('/api/editor/config'); }catch(e){ ED.cfg = {areas:['Outros'], tiposDocumento:['Outros']}; } }
+  setEditorTab(ED.aba, true);
+}
+async function edCarregarLista(){
+  try{ ED.lista[ED.aba] = await apiFetch('/api/editor/docs?kind='+edKind()); }catch(e){ ED.lista[ED.aba] = []; showToast(e.message||'Não foi possível carregar a lista.'); }
+}
+async function setEditorTab(aba, forcar){
+  if(ED.visao==='editor' && ED.sujo && !forcar && !confirm('Há alterações não salvas neste documento. Sair mesmo assim?')) return;
+  ED.aba = aba; ED.visao = 'home'; ED.sujo = false; ED.doc = null; ED.busca = ''; ED.filtro = '';
+  document.getElementById('ed-tab-documentos').classList.toggle('active', aba==='documentos');
+  document.getElementById('ed-tab-peticoes').classList.toggle('active', aba==='peticoes');
+  const pet = aba==='peticoes';
+  document.getElementById('ed-titulo-pagina').textContent = pet? 'Petições' : 'Documentos';
+  document.getElementById('ed-sub-pagina').textContent = pet? 'Banco de petições do escritório, organizado por área do Direito.' : 'Documentos do escritório com editor de texto completo.';
+  document.getElementById('ed-conteudo').innerHTML = '<div class="empty">Carregando...</div>';
+  await edCarregarLista();
+  edRenderHome();
+}
+function edVoltarHome(){
+  if(ED.sujo && !confirm('Há alterações não salvas neste documento. Sair mesmo assim?')) return;
+  ED.sujo = false; ED.doc = null; ED.visao = 'home'; edCarregarLista().then(edRenderHome);
+}
+function edIrLista(){
+  if(ED.visao==='editor' && ED.sujo && !confirm('Há alterações não salvas neste documento. Sair mesmo assim?')) return;
+  ED.sujo = false; ED.doc = null; ED.visao = 'lista'; edCarregarLista().then(edRenderLista);
+}
+
+/* ---------- tela inicial da aba ---------- */
+function edRenderHome(){
+  ED.visao = 'home';
+  const pet = ED.aba==='peticoes';
+  const lista = (ED.lista[ED.aba]||[]).slice().sort((a,b)=>(b.atualizadoEm||'').localeCompare(a.atualizadoEm||''));
+  const recentes = lista.slice(0,5).map(d=>edLinhaHtml(d)).join('') || `<div class="empty" style="padding:14px;">Nada por aqui ainda. Use o botão "${pet?'+ Nova petição':'+ Novo documento'}" para começar.</div>`;
+  document.getElementById('ed-conteudo').innerHTML = `
+    <div class="ed-topo"><button class="btn btn-gold" onclick="edNovo()">${pet?'+ Nova petição':'+ Novo documento'}</button></div>
+    <div class="panel" style="margin-bottom:14px;">
+      <h3 style="margin:0 0 6px;">${pet?'Banco de petições':'Lista de documentos'}</h3>
+      <div class="hint" style="margin-bottom:10px;">${pet?'Abra a lista para buscar um cliente, escolher a petição e deixar o sistema preencher os dados automaticamente.':'Abra a lista para buscar um cliente, escolher o documento e deixar o sistema preencher os dados automaticamente.'} Total: <strong>${lista.length}</strong>.</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-dark" onclick="edIrLista()">📂 Visualizar lista</button>
+        <input type="search" id="ed-busca-home" placeholder="🔎 Buscar por título, tipo${pet?', área':''}..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter') edBuscarDaHome()">
+        <button class="btn btn-ghost" onclick="edBuscarDaHome()">Buscar</button>
+      </div>
+    </div>
+    <div class="panel" style="padding:0;"><div style="padding:10px 12px; font-weight:700; font-size:13px;">Atualizados recentemente</div>${recentes}</div>`;
+}
+function edBuscarDaHome(){
+  ED.busca = (document.getElementById('ed-busca-home')||{}).value||''; ED.filtro = '';
+  ED.visao = 'lista'; edRenderLista();
+}
+function edLinhaHtml(d){
+  const pet = d.kind==='peticao';
+  const marca = pet ? (d.area||'Outros') : (d.tipo||'Documento');
+  const cli = d.clienteId ? ' · Cliente: '+escapeHtml(clienteNome(d.clienteId)) : (pet||d.tipo? ' · modelo' : '');
+  return `<div class="ed-row"><div class="ed-info"><div class="ed-tit">${escapeHtml(d.titulo||'Sem título')}</div>
+    <div class="ed-sub"><span class="tag">${escapeHtml(marca)}</span> ${d.tipoAcao?escapeHtml(d.tipoAcao)+' · ':''}atualizado em ${d.atualizadoEm? fmtDate(d.atualizadoEm.slice(0,10)):'—'}${cli}</div></div>
+    <div class="row-actions"><button class="icon-btn" title="Abrir no editor" onclick="edAbrir('${d.id}')">✎</button><button class="icon-btn" title="Duplicar" onclick="edDuplicar('${d.id}')">⧉</button><button class="icon-btn danger" title="Excluir" onclick="edExcluir('${d.id}')">🗑</button></div></div>`;
+}
+
+/* ---------- novo documento / petição (upload ou em branco) ---------- */
+function edNovo(){
+  const pet = ED.aba==='peticoes';
+  const areas = (ED.cfg&&ED.cfg.areas)||['Outros']; const tipos = (ED.cfg&&ED.cfg.tiposDocumento)||['Outros'];
+  const body = `
+    <div class="field"><label>Como deseja começar?</label><div class="radio-group">
+      <label class="radio-opt"><input type="radio" name="edn-origem" value="upload" checked onchange="edNovoOrigem()"> Enviar um arquivo (Word, PDF, TXT)</label>
+      <label class="radio-opt"><input type="radio" name="edn-origem" value="branco" onchange="edNovoOrigem()"> Começar em branco</label>
+    </div></div>
+    <div class="field" id="edn-arquivo-box"><label>Arquivo</label><input type="file" id="edn-arquivo" accept=".docx,.pdf,.txt,.html,.htm">
+      <div class="hint" style="margin-top:4px;">Word (.docx) mantém fontes, tamanhos, alinhamento, espaçamento e tabelas. PDF vira texto (sem a diagramação). Dica: no texto, escreva campos como <code>{{nome}}</code>, <code>{{cpf}}</code>, <code>{{qualificacao}}</code>${pet?', <code>{{fatos}}</code>, <code>{{pedidos}}</code>, <code>{{valor_causa}}</code>':''} para o sistema preencher sozinho.</div></div>
+    <div class="field"><label>Título</label><input id="edn-titulo" placeholder="${pet?'Ex.: Inicial — Restabelecimento de auxílio-doença':'Ex.: Procuração ad judicia'}"></div>
+    ${pet? `<div class="field"><label>Área do Direito${ajuda('O banco é organizado por área. Escolha a que melhor descreve a petição.')}</label><select id="edn-area">${areas.map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')}</select></div>
+    <div class="field"><label>Tipo de ação (opcional)</label><input id="edn-tipoacao" list="edn-tipos-lista" autocomplete="off" placeholder="Digite para buscar..."><datalist id="edn-tipos-lista">${TIPOS_ACAO.map(t=>`<option value="${escapeHtml(t)}"></option>`).join('')}</datalist></div>`
+    : `<div class="field"><label>Tipo de documento</label><select id="edn-tipo">${tipos.map(a=>`<option value="${escapeHtml(a)}">${escapeHtml(a)}</option>`).join('')}</select></div>`}`;
+  openModal(pet?'Nova petição':'Novo documento', body, edNovoSalvar);
+  document.getElementById('modal-save-btn').textContent = 'Criar e abrir no editor';
+}
+function edNovoOrigem(){
+  const up = document.querySelector('input[name=edn-origem]:checked').value==='upload';
+  document.getElementById('edn-arquivo-box').style.display = up ? '' : 'none';
+}
+async function edNovoSalvar(){
+  const pet = ED.aba==='peticoes';
+  const up = document.querySelector('input[name=edn-origem]:checked').value==='upload';
+  let titulo = document.getElementById('edn-titulo').value.trim();
+  const base = { kind: edKind(), tipo: pet? '' : (document.getElementById('edn-tipo')||{}).value, area: pet? document.getElementById('edn-area').value : '', tipoAcao: pet? (document.getElementById('edn-tipoacao').value||'').trim() : '' };
+  let extra = {}; ED.avisos = [];
+  try{
+    if(up){
+      const f = document.getElementById('edn-arquivo').files[0];
+      if(!f){ showToast('Escolha o arquivo ou marque "Começar em branco".'); return; }
+      const fd = new FormData(); fd.append('arquivo', f);
+      const r = await apiFetchUpload('/api/editor/importar', fd);
+      extra = { html:r.html, margens:r.margens||undefined, baseFonte:r.baseFonte, baseTamanho:r.baseTamanho, origemNome:r.origemNome };
+      if(!titulo) titulo = r.titulo || 'Sem título';
+      ED.avisos = r.avisos||[];
+    }
+    if(!titulo){ showToast('Informe o título.'); return; }
+    const doc = await apiFetch('/api/editor/docs', { method:'POST', body: JSON.stringify(Object.assign(base, extra, {titulo})) });
+    closeModal(); showToast('Criado. Abrindo no editor...');
+    edAbrirRegistro(doc);
+  }catch(e){ showToast(e.message||'Não foi possível criar.'); }
+}
+
+/* ---------- lista (página de busca) ---------- */
+function edHaystackCliente(c){
+  const partes = [];
+  Object.keys(c).forEach(k=>{ const v = c[k]; if(typeof v==='string'||typeof v==='number'){ partes.push(String(v)); const dig = String(v).replace(/\D/g,''); if(dig.length>=3) partes.push(dig); } });
+  (DB.processos||[]).filter(p=>p.clienteId===c.id).forEach(p=>{ partes.push(p.numero||'', (p.numero||'').replace(/\D/g,''), p.tipo||'', p.vara||''); });
+  return normalizarBusca(partes.join(' '));
+}
+function edClienteBlocoHtml(){
+  return `<div class="field"><label>Cliente (busque por nome, CPF, nº de processo ou qualquer dado)</label>
+    <input type="search" id="ed-cli-busca" autocomplete="off" placeholder="🔎 Digite para buscar o cliente..." oninput="edBuscarCliente()">
+    <div class="ed-cli-res" id="ed-cli-res" style="display:none;"></div></div>
+    <div id="ed-cli-chip"></div>`;
+}
+function edBuscarCliente(){
+  const box = document.getElementById('ed-cli-res'); const q = normalizarBusca((document.getElementById('ed-cli-busca')||{}).value||'').split(/\s+/).filter(Boolean);
+  if(!q.length){ box.style.display='none'; box.innerHTML=''; return; }
+  const dig = q.map(w=>w.replace(/\D/g,'')).join('');
+  const lista = meusClientes().filter(c=>{ const h = edHaystackCliente(c); return q.every(w=>h.includes(w) || (w.replace(/\D/g,'').length>=3 && h.includes(w.replace(/\D/g,'')))); }).slice(0,10);
+  box.style.display = 'block';
+  box.innerHTML = lista.length ? lista.map(c=>{ const ps = (DB.processos||[]).filter(p=>p.clienteId===c.id).length; return `<div class="ed-cli-item" onclick="edEscolherCliente('${c.id}')"><strong>${escapeHtml(c.nome)}</strong> <span style="color:var(--ink-soft);">· CPF ${formatCPF(c.cpf)}${ps?' · '+ps+' processo(s)':''}</span></div>`; }).join('') : '<div class="ed-cli-item" style="cursor:default; color:var(--ink-soft);">Nenhum cliente encontrado.</div>';
+}
+function edEscolherCliente(id){
+  const mudou = ED.clienteSel && ED.clienteSel!==id;
+  ED.clienteSel = id; ED.processoSel = '';
+  const procs = (DB.processos||[]).filter(p=>p.clienteId===id); if(procs.length===1) ED.processoSel = procs[0].id;
+  const b = document.getElementById('ed-cli-busca'); if(b) b.value='';
+  const res = document.getElementById('ed-cli-res'); if(res){ res.style.display='none'; res.innerHTML=''; }
+  edAtualizarClienteUI();
+  if(ED.visao==='editor') edAplicarClienteNoEditor(mudou);
+}
+function edLimparCliente(){ ED.clienteSel=''; ED.processoSel=''; edAtualizarClienteUI(); }
+function edEscolherProcesso(id){ ED.processoSel = id; if(ED.visao==='editor') edAplicarClienteNoEditor(false); }
+function edAtualizarClienteUI(){
+  const box = document.getElementById('ed-cli-chip'); if(!box) return;
+  const c = (DB.clientes||[]).find(x=>x.id===ED.clienteSel);
+  if(!c){ box.innerHTML = '<div class="hint">Nenhum cliente selecionado — os documentos abrem sem preenchimento.</div>'; return; }
+  const procs = (DB.processos||[]).filter(p=>p.clienteId===c.id);
+  box.innerHTML = `<div class="ed-chip"><span>👤 <strong>${escapeHtml(c.nome)}</strong> · CPF ${formatCPF(c.cpf)}</span><span style="cursor:pointer;" title="Limpar" onclick="edLimparCliente()">✕</span></div>
+    ${procs.length? `<div class="field" style="margin-top:8px;"><label>Processo do cliente (opcional)</label><select id="ed-proc-sel" onchange="edEscolherProcesso(this.value)"><option value="">— nenhum —</option>${procs.map(p=>`<option value="${p.id}" ${p.id===ED.processoSel?'selected':''}>${escapeHtml(p.numero||'sem número')}${p.tipo?' — '+escapeHtml(p.tipo):''}</option>`).join('')}</select></div>` : '<div class="hint" style="margin-top:6px;">Este cliente ainda não tem processo cadastrado.</div>'}`;
+}
+function edRenderLista(){
+  ED.visao = 'lista';
+  const pet = ED.aba==='peticoes';
+  const areas = (ED.cfg&&ED.cfg.areas)||[]; const tipos = (ED.cfg&&ED.cfg.tiposDocumento)||[];
+  document.getElementById('ed-conteudo').innerHTML = `
+    <div class="ed-topo"><button class="btn btn-ghost" onclick="edVoltarHome()">← Voltar</button><button class="btn btn-gold" onclick="edNovo()">${pet?'+ Nova petição':'+ Novo documento'}</button></div>
+    <div class="panel" style="margin-bottom:14px;"><h3 style="margin:0 0 8px;">1. Escolha o cliente (opcional)</h3>${edClienteBlocoHtml()}</div>
+    <div class="panel" style="margin-bottom:14px;"><h3 style="margin:0 0 8px;">2. ${pet?'Escolha a petição':'Escolha o documento'}</h3>
+      <div class="field-row">
+        <div class="field"><label>Buscar</label><input type="search" id="ed-busca" value="${escapeHtml(ED.busca)}" placeholder="Título, ${pet?'área, tipo de ação':'tipo'}, trecho do texto..." oninput="ED.busca=this.value; edRenderLinhas()"></div>
+        <div class="field"><label>${pet?'Área do Direito':'Tipo de documento'}</label><select id="ed-filtro" onchange="ED.filtro=this.value; edRenderLinhas()"><option value="">Todas</option>${(pet?areas:tipos).map(a=>`<option value="${escapeHtml(a)}" ${ED.filtro===a?'selected':''}>${escapeHtml(a)}</option>`).join('')}</select></div>
+      </div>
+      <div id="ed-linhas"></div></div>`;
+  edAtualizarClienteUI(); edRenderLinhas();
+}
+function edRenderLinhas(){
+  const box = document.getElementById('ed-linhas'); if(!box) return;
+  const pet = ED.aba==='peticoes';
+  const q = normalizarBusca(ED.busca).split(/\s+/).filter(Boolean);
+  let lista = (ED.lista[ED.aba]||[]).filter(d=>{
+    if(ED.filtro && (pet? (d.area||'Outros') : (d.tipo||''))!==ED.filtro) return false;
+    const h = normalizarBusca([d.titulo,d.tipo,d.area,d.tipoAcao,d.origemNome,d.trecho,d.clienteId?clienteNome(d.clienteId):''].join(' '));
+    return q.every(w=>h.includes(w));
+  }).sort((a,b)=>(a.titulo||'').localeCompare(b.titulo||'','pt-BR',{sensitivity:'base'}));
+  if(!lista.length){ box.innerHTML = '<div class="empty">Nada encontrado.</div>'; return; }
+  if(!pet){ box.innerHTML = `<div style="border:1px solid var(--line); border-radius:10px; background:#fff;">${lista.map(edLinhaHtml).join('')}</div>`; return; }
+  const ordemAreas = (ED.cfg&&ED.cfg.areas)||[]; const grupos = {};
+  lista.forEach(d=>{ const a = d.area||'Outros'; (grupos[a]=grupos[a]||[]).push(d); });
+  const nomes = Object.keys(grupos).sort((a,b)=>ordemAreas.indexOf(a)-ordemAreas.indexOf(b));
+  const aberto = (q.length||ED.filtro) ? 'open' : '';
+  box.innerHTML = nomes.map(a=>`<details class="ed-grupo" ${aberto}><summary>${escapeHtml(a)} <span class="hint">(${grupos[a].length})</span></summary>${grupos[a].map(edLinhaHtml).join('')}</details>`).join('');
+}
+async function edDuplicar(id){
+  try{
+    const d = await apiFetch('/api/editor/docs/'+id);
+    const novo = await apiFetch('/api/editor/docs', { method:'POST', body: JSON.stringify(Object.assign({}, d, {id:undefined, titulo:(d.titulo||'')+' (cópia)'})) });
+    showToast('Duplicado.'); await edCarregarLista(); ED.visao==='lista'? edRenderLista() : edRenderHome();
+  }catch(e){ showToast(e.message||'Não foi possível duplicar.'); }
+}
+async function edExcluir(id){
+  if(!confirm('Excluir definitivamente este item? Essa ação não pode ser desfeita.')) return;
+  try{ await apiFetch('/api/editor/docs/'+id, {method:'DELETE'}); showToast('Excluído.'); await edCarregarLista(); ED.visao==='lista'? edRenderLista() : edRenderHome(); }
+  catch(e){ showToast(e.message||'Não foi possível excluir.'); }
+}
+async function edAbrir(id){
+  try{ const d = await apiFetch('/api/editor/docs/'+id); ED.avisos = []; edAbrirRegistro(d); }
+  catch(e){ showToast(e.message||'Não foi possível abrir.'); }
+}
+
+/* ---------- dicionário de campos (preenchimento automático) ---------- */
+function edDicionario(){
+  const c = (DB.clientes||[]).find(x=>x.id===ED.clienteSel) || null;
+  const p = (DB.processos||[]).find(x=>x.id===ED.processoSel) || null;
+  const cfg = DB.config||{}; const doc = ED.doc||{};
+  const end = c ? [ [c.logradouro, c.numero?'nº '+c.numero:'' , c.complemento].filter(Boolean).join(', '), c.bairro, [c.cidade,c.uf].filter(Boolean).join('/'), c.cep?'CEP '+c.cep:'' ].filter(Boolean).join(', ') : '';
+  const cpfF = c && c.cpf ? formatCPF(c.cpf) : '';
+  const nasc = c && c.dataNascimento ? fmtDate(c.dataNascimento) : '';
+  const qual = c ? [ (c.nome||'').toUpperCase(), c.nacionalidade, c.estadoCivil, c.profissao, c.rg?'portador(a) do RG nº '+c.rg:'', cpfF?'inscrito(a) no CPF sob o nº '+cpfF:'', end?'residente e domiciliado(a) em '+end:'' ].filter(Boolean).join(', ') : '';
+  const valor = parseFloat(String(doc.valorCausa||'').replace(/\./g,'').replace(',','.'));
+  const d = {
+    nome:c?c.nome:'', qualificacao:qual, cpf:cpfF, rg:c?c.rg:'', nacionalidade:c?c.nacionalidade:'', estado_civil:c?c.estadoCivil:'', profissao:c?c.profissao:'', data_nascimento:nasc,
+    endereco:end, cep:c?c.cep:'', cidade:c?c.cidade:'', uf:c?c.uf:'', telefone:c?(c.celular||c.telefoneFixo||''):'', email:c?(c.email||''):'',
+    processo_numero:p?p.numero:'', vara:p?p.vara:'', tipo_acao:p?p.tipo:(doc.tipoAcao||''),
+    advogado_nome:CURRENT_USER.nome||'', advogado_oab:CURRENT_USER.oab?'OAB/BA '+String(CURRENT_USER.oab).replace(/^OAB\/BA\s*/i,''):'',
+    data_hoje:fmtDateExtenso(todayISO()), data_hoje_curta:fmtDate(todayISO()), cidade_escritorio:'Jequié',
+    fatos:doc.fatos||'', pedidos:doc.pedidos||'',
+    valor_causa: isFinite(valor) && valor>0 ? fmtMoney(valor) : '', valor_causa_extenso: isFinite(valor) && valor>0 ? valorPorExtenso(valor) : '',
+  };
+  void cfg; return d;
+}
+function edChave(t){ return normalizarBusca(t).trim().replace(/\s+/g,'_'); }
+/** Troca {{campo}} no texto do editor, mesmo quando o campo foi "quebrado" em vários trechos de formatação. */
+function edSubstituirTokens(raiz, dic){
+  let feitos = 0, pendentes = 0;
+  const blocos = Array.from(raiz.querySelectorAll('p,div,li,td,th,h1,h2,h3,h4,h5,h6,blockquote')).filter(b=>!b.querySelector('p,div,li,td,th,h1,h2,h3,h4,h5,h6,blockquote'));
+  if(!blocos.length) blocos.push(raiz);
+  blocos.forEach(b=>{
+    for(let guarda=0; guarda<200; guarda++){
+      const nos = []; const tw = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let n; while((n=tw.nextNode())) nos.push(n);
+      const texto = nos.map(x=>x.data).join('');
+      const re = /\{\{\s*([^{}]{1,60}?)\s*\}\}/g; let m, achou = null;
+      while((m = re.exec(texto))){ const chave = edChave(m[1]); const v = dic[chave]; if(v!==undefined && String(v)!==''){ achou = {ini:m.index, fim:m.index+m[0].length, valor:String(v)}; break; } else pendentes++; }
+      if(!achou) break;
+      let pos = 0, nIni=null, oIni=0, nFim=null, oFim=0;
+      nos.forEach(x=>{ const a=pos, z=pos+x.data.length; if(nIni===null && achou.ini>=a && achou.ini<z){ nIni=x; oIni=achou.ini-a; } if(nFim===null && achou.fim>a && achou.fim<=z){ nFim=x; oFim=achou.fim-a; } pos = z; });
+      if(!nIni || !nFim) break;
+      const depois = nFim.data.slice(oFim);
+      if(nIni===nFim){ nIni.data = nIni.data.slice(0,oIni); const resto = document.createTextNode(depois); nIni.parentNode.insertBefore(resto, nIni.nextSibling); }
+      else { nIni.data = nIni.data.slice(0,oIni); nFim.data = depois; let cur = nIni; const meio = []; const tw2 = document.createTreeWalker(b, NodeFilter.SHOW_TEXT); let k; let dentro=false; while((k=tw2.nextNode())){ if(k===nIni){ dentro=true; continue; } if(k===nFim) break; if(dentro) meio.push(k); } meio.forEach(x=>{ x.data=''; }); void cur; }
+      const frag = document.createDocumentFragment();
+      achou.valor.split('\n').forEach((linha,i)=>{ if(i>0) frag.appendChild(document.createElement('br')); frag.appendChild(document.createTextNode(linha)); });
+      nIni.parentNode.insertBefore(frag, nIni.nextSibling);
+      feitos++;
+    }
+  });
+  return {feitos, pendentes};
+}
+function edContarTokens(raiz){ const m = (raiz.textContent||'').match(/\{\{\s*[^{}]{1,60}?\s*\}\}/g); return m? m.length : 0; }
+function edPreencher(silencioso){
+  const pg = edAreaDeEdicao(); if(!pg) return;
+  edLerCamposLateral();
+  const r = edSubstituirTokens(pg, edDicionario());
+  if(r.feitos){ ED.sujo = true; ED.preenchidoCom = ED.clienteSel||'x'; }
+  const restantes = edContarTokens(pg);
+  if(!silencioso || r.feitos) showToast(r.feitos ? `${r.feitos} campo(s) preenchido(s)${restantes?` · ${restantes} sem dado (ficam como {{campo}})`:''}.` : (restantes ? 'Nenhum campo pôde ser preenchido — escolha o cliente ou preencha os dados da petição.' : 'Não há campos {{...}} neste texto. Escreva, por exemplo, {{nome}} onde o dado deve entrar.'));
+  edAtualizarEstado();
+}
+function edAplicarClienteNoEditor(mudou){
+  const pg = edAreaDeEdicao(); if(!pg) return;
+  if(mudou && ED.preenchidoCom){
+    if(!confirm('Já há dados de outro cliente/processo aplicados. Refazer a partir do modelo original? (edições não salvas feitas depois de abrir serão perdidas)')) return;
+    pg.innerHTML = ED.htmlBase; ED.preenchidoCom = '';
+  }
+  edPreencher(false);
+}
+function edInserirDado(chave){
+  if(!chave) return;
+  const v = edDicionario()[chave];
+  edFocar();
+  const texto = (v!==undefined && String(v)!=='') ? String(v) : '{{'+chave+'}}';
+  document.execCommand('insertText', false, texto);
+  edMarcarSujo();
+}
+
+/* ---------- editor ---------- */
+function edAbrirRegistro(doc){
+  ED.doc = doc; ED.visao = 'editor'; ED.sujo = false; ED.preenchidoCom = ''; ED.htmlBase = doc.html||'';
+  if(doc.clienteId){ ED.clienteSel = doc.clienteId; if(doc.processoId) ED.processoSel = doc.processoId; }
+  ED.margens = Object.assign({esq:3,dir:2,sup:3,inf:2}, doc.margens||{});
+  ED.base = { fonte: doc.baseFonte||'Times New Roman', tam: doc.baseTamanho||12 };
+  edRenderEditor();
+  if(ED.clienteSel && edContarTokens(edAreaDeEdicao())) edPreencher(true);
+}
+function edRenderEditor(){
+  const pet = ED.doc.kind==='peticao';
+  const areas = (ED.cfg&&ED.cfg.areas)||[]; const tipos = (ED.cfg&&ED.cfg.tiposDocumento)||[];
+  const optFonte = ED_FONTES.map(f=>`<option value="${f}" style="font-family:'${f}'" ${f===ED.base.fonte?'selected':''}>${f}</option>`).join('');
+  const optTam = ED_TAMANHOS.map(t=>`<option value="${t}" ${t===ED.base.tam?'selected':''}>${String(t).replace('.',',')}</option>`).join('');
+  const btn = (cmd, rot, tit, extra)=>`<button type="button" title="${tit}" onmousedown="event.preventDefault()" onclick="${cmd}" ${extra||''}>${rot}</button>`;
+  const avisos = (ED.avisos||[]).map(a=>`<div class="hint" style="background:#fff3cd; border:1px solid #ffe08a; padding:8px; border-radius:6px; margin-bottom:6px; color:#7a5c00;">⚠️ ${escapeHtml(a)}</div>`).join('');
+  document.getElementById('ed-conteudo').innerHTML = `
+    <div class="ed-topo">
+      <button class="btn btn-ghost" onclick="edIrLista()">← Lista</button>
+      <input id="ed-titulo" value="${escapeHtml(ED.doc.titulo||'')}" style="flex:1; min-width:200px; font-weight:700;" oninput="edMarcarSujo()">
+      <button class="btn btn-gold" onclick="edSalvar()">💾 Salvar</button>
+      <button class="btn btn-ghost" onclick="edSalvarCopia()" title="Salva como um novo item, mantendo o original (ideal para guardar a versão preenchida de um cliente)">📄 Salvar cópia</button>
+      <button class="btn btn-ghost" onclick="edBaixarWord()">📥 Word</button>
+      <button class="btn btn-ghost" onclick="edImprimir()">🖨 Imprimir / PDF</button>
+    </div>
+    ${avisos}
+    <div class="ed-wrap">
+      <div>
+        <div class="ed-tools" id="ed-tools">
+          <div class="linha">
+            <select id="ed-sel-fonte" onchange="edFonte(this.value)" title="Fonte">${optFonte}</select>
+            <select id="ed-sel-tam" onchange="edTamanho(this.value)" title="Tamanho (pt)">${optTam}</select>
+            <select onchange="edEstilo(this.value); this.value='p'" title="Estilo do parágrafo"><option value="p">Normal</option><option value="h1">Título 1</option><option value="h2">Título 2</option><option value="h3">Título 3</option></select>
+            <span class="sep"></span>
+            ${btn("edCmd('bold')",'<b>N</b>','Negrito (Ctrl+B)')}${btn("edCmd('italic')",'<i>I</i>','Itálico (Ctrl+I)')}${btn("edCmd('underline')",'<u>S</u>','Sublinhado (Ctrl+U)')}${btn("edCmd('strikeThrough')",'<s>ab</s>','Tachado')}
+            ${btn("edCmd('subscript')",'x₂','Subscrito')}${btn("edCmd('superscript')",'x²','Sobrescrito')}
+            <span class="sep"></span>
+            <label title="Cor do texto" style="font-size:11px;">A <input type="color" value="#000000" onchange="edCmd('foreColor',this.value)"></label>
+            <label title="Cor de destaque" style="font-size:11px;">🖍 <input type="color" value="#ffff00" onchange="edCmd('hiliteColor',this.value)"></label>
+            ${btn("edCmd('removeFormat')",'⌫ fmt','Limpar formatação')}
+          </div>
+          <div class="linha">
+            ${btn("edCmd('justifyLeft')",'⯇','Alinhar à esquerda')}${btn("edCmd('justifyCenter')",'≡','Centralizar')}${btn("edCmd('justifyRight')",'⯈','Alinhar à direita')}${btn("edCmd('justifyFull')",'☰','Justificar')}
+            <span class="sep"></span>
+            ${btn("edCmd('insertUnorderedList')",'• Lista','Marcadores')}${btn("edCmd('insertOrderedList')",'1. Lista','Numeração')}
+            ${btn("edRecuo(-1)",'⇤','Diminuir recuo')}${btn("edRecuo(1)",'⇥','Aumentar recuo')}${btn("edPrimeiraLinha()",'¶⇥','Recuo da 1ª linha (1,25 cm)')}
+            <span class="sep"></span>
+            <select onchange="edEspacamento('lineHeight',this.value); this.selectedIndex=0" title="Espaçamento entre linhas"><option value="">Entrelinhas</option><option>1</option><option>1.15</option><option>1.5</option><option>2</option><option>2.5</option><option>3</option></select>
+            <select onchange="edEspacamento('marginTop',this.value); this.selectedIndex=0" title="Espaço antes do parágrafo"><option value="">Antes</option><option value="0pt">0 pt</option><option value="6pt">6 pt</option><option value="12pt">12 pt</option><option value="18pt">18 pt</option></select>
+            <select onchange="edEspacamento('marginBottom',this.value); this.selectedIndex=0" title="Espaço depois do parágrafo"><option value="">Depois</option><option value="0pt">0 pt</option><option value="6pt">6 pt</option><option value="10pt">10 pt</option><option value="12pt">12 pt</option><option value="18pt">18 pt</option></select>
+          </div>
+          <div class="linha">
+            ${btn("edTabelaModal()",'▦ Tabela','Inserir tabela')}${btn("edTabelaAcao('addRow')",'+ linha','Adicionar linha abaixo')}${btn("edTabelaAcao('addCol')",'+ coluna','Adicionar coluna à direita')}${btn("edTabelaAcao('delRow')",'− linha','Excluir linha')}${btn("edTabelaAcao('delCol')",'− coluna','Excluir coluna')}${btn("edTabelaAcao('delTable')",'🗑 tabela','Excluir tabela')}
+            <span class="sep"></span>
+            ${btn("document.getElementById('ed-img').click()",'🖼 Imagem','Inserir imagem')}<input type="file" id="ed-img" accept="image/png,image/jpeg,image/gif,image/webp" style="display:none" onchange="edInserirImagem(this)">
+            ${btn("edQuebraPagina()",'⤓ Quebra de página','Inserir quebra de página')}${btn("edCmd('insertHorizontalRule')",'―','Linha horizontal')}
+            <span class="sep"></span>
+            ${btn("edCmd('undo')",'↶','Desfazer (Ctrl+Z)')}${btn("edCmd('redo')",'↷','Refazer (Ctrl+Y)')}
+            <span class="sep"></span>
+            <select id="ed-sel-margem" onchange="edMargemPreset(this.value)" title="Margens da página"><option value="">Margens</option>${Object.keys(ED_MARGENS).map(k=>`<option value="${k}">${ED_MARGENS[k].n}</option>`).join('')}<option value="custom">Personalizar…</option></select>
+            <select id="ed-sel-zoom" onchange="edZoom(this.value)" title="Zoom">${[50,75,90,100,110,125,150].map(z=>`<option value="${z}" ${z===ED.zoom?'selected':''}>${z}%</option>`).join('')}</select>
+            <select id="ed-sel-dado" onchange="edInserirDado(this.value); this.selectedIndex=0" title="Inserir dado do cliente/escritório no cursor"><option value="">Inserir dado…</option>${ED_CAMPOS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="ed-area" id="ed-area">
+          <div class="ed-zoom" id="ed-zoom"><div class="ed-regua" id="ed-regua"></div><div class="ed-pagina" id="ed-pagina" contenteditable="true" spellcheck="true"></div></div>
+        </div>
+        <div class="ed-status"><span id="ed-st-palavras">0 palavras</span><span id="ed-st-paginas">1 página (aprox.)</span><span id="ed-st-estado">Sem alterações</span><span>As linhas tracejadas indicam o fim aproximado de cada página A4.</span></div>
+      </div>
+      <div class="ed-lateral">
+        <h4>Preenchimento automático</h4>
+        ${edClienteBlocoHtml()}
+        <button class="btn btn-dark btn-sm" style="margin:8px 0;" onclick="edPreencher(false)">✨ Preencher campos {{...}}</button>
+        <button class="btn btn-ghost btn-sm" style="margin:8px 0;" onclick="edRestaurarModelo()">↺ Voltar ao modelo</button>
+        <div class="hint">Escreva no texto campos como <code>{{nome}}</code> ou <code>{{cpf}}</code>; ao escolher o cliente, eles são trocados pelos dados do cadastro. Clique para inserir no cursor:</div>
+        <div style="margin-top:6px;">${ED_CAMPOS.filter(([k])=>pet||!['fatos','pedidos','valor_causa','valor_causa_extenso'].includes(k)).map(([k,n])=>`<span class="ed-campo-btn" onmousedown="event.preventDefault()" onclick="edInserirDado('${k}')">${n}</span>`).join('')}</div>
+        ${pet? `<hr style="margin:12px 0; border:none; border-top:1px solid var(--line);"><h4>Dados da petição</h4>
+        <div class="field"><label>Área do Direito</label><select id="ed-p-area" onchange="edMarcarSujo()">${areas.map(a=>`<option value="${escapeHtml(a)}" ${a===(ED.doc.area||'Outros')?'selected':''}>${escapeHtml(a)}</option>`).join('')}</select></div>
+        <div class="field"><label>Tipo de ação</label><input id="ed-p-tipoacao" list="edn-tipos-lista2" autocomplete="off" value="${escapeHtml(ED.doc.tipoAcao||'')}" oninput="edMarcarSujo()"><datalist id="edn-tipos-lista2">${TIPOS_ACAO.map(t=>`<option value="${escapeHtml(t)}"></option>`).join('')}</datalist></div>
+        <div class="field"><label>Fatos${ajuda('Escreva os fatos aqui. Onde o texto tiver {{fatos}}, eles entram automaticamente; ou use "Inserir no cursor".')}</label><textarea id="ed-p-fatos" rows="5" oninput="edMarcarSujo()">${escapeHtml(ED.doc.fatos||'')}</textarea><button class="btn btn-ghost btn-sm" style="margin-top:4px;" onclick="edInserirCampoPeticao('fatos')">Inserir no cursor</button></div>
+        <div class="field"><label>Pedidos${ajuda('Um pedido por linha, por exemplo: a) a procedência da ação... Onde o texto tiver {{pedidos}}, entram automaticamente.')}</label><textarea id="ed-p-pedidos" rows="5" oninput="edMarcarSujo()">${escapeHtml(ED.doc.pedidos||'')}</textarea><button class="btn btn-ghost btn-sm" style="margin-top:4px;" onclick="edInserirCampoPeticao('pedidos')">Inserir no cursor</button></div>
+        <div class="field"><label>Valor da causa (R$)</label><input id="ed-p-valor" value="${escapeHtml(ED.doc.valorCausa||'')}" placeholder="Ex.: 12.500,00" oninput="edMarcarSujo()"><button class="btn btn-ghost btn-sm" style="margin-top:4px;" onclick="edInserirCampoPeticao('valor')">Inserir no cursor</button></div>` : `<hr style="margin:12px 0; border:none; border-top:1px solid var(--line);"><div class="field"><label>Tipo de documento</label><select id="ed-d-tipo" onchange="edMarcarSujo()">${tipos.map(a=>`<option value="${escapeHtml(a)}" ${a===(ED.doc.tipo||'')?'selected':''}>${escapeHtml(a)}</option>`).join('')}</select></div>`}
+      </div>
+    </div>`;
+  const pg = edAreaDeEdicao();
+  pg.innerHTML = ED.doc.html || '<p><br></p>';
+  edAplicarMargens(); edAplicarBase(); edDesenharRegua(); edAtualizarClienteUI(); edZoom(ED.zoom);
+  pg.addEventListener('input', ()=>{ edNormalizarTamanhos(); edMarcarSujo(); edAtualizarEstado(); });
+  pg.addEventListener('paste', edColar);
+  pg.addEventListener('keyup', edGuardarSelecao); pg.addEventListener('mouseup', edGuardarSelecao); pg.addEventListener('blur', edGuardarSelecao);
+  try{ document.execCommand('defaultParagraphSeparator', false, 'p'); }catch(e){}
+  edAtualizarEstado();
+}
+function edAplicarBase(){ const pg = edAreaDeEdicao(); if(!pg) return; pg.style.fontFamily = `'${ED.base.fonte}', serif`; pg.style.fontSize = ED.base.tam+'pt'; pg.style.lineHeight = '1.15'; }
+function edAplicarMargens(){
+  const pg = edAreaDeEdicao(); if(!pg) return; const m = ED.margens;
+  pg.style.padding = `${m.sup}cm ${m.dir}cm ${m.inf}cm ${m.esq}cm`;
+  edDesenharRegua();
+}
+function edDesenharRegua(){
+  const r = document.getElementById('ed-regua'); if(!r) return; const m = ED.margens; const CM = 37.7953;
+  let nums = ''; for(let i=1;i<=20;i++) nums += `<span class="num" style="left:${(i*CM).toFixed(1)}px">${i}</span>`;
+  r.innerHTML = `<div class="ticks"></div>${nums}<div class="zona" style="left:0; width:${(m.esq*CM).toFixed(1)}px"></div><div class="zona" style="right:0; width:${(m.dir*CM).toFixed(1)}px"></div>
+    <div class="alca" id="ed-alca-esq" title="Margem esquerda: ${String(m.esq).replace('.',',')} cm — arraste" style="left:${(m.esq*CM).toFixed(1)}px"></div>
+    <div class="alca" id="ed-alca-dir" title="Margem direita: ${String(m.dir).replace('.',',')} cm — arraste" style="left:${((21-m.dir)*CM).toFixed(1)}px"></div>`;
+  ['esq','dir'].forEach(lado=>{
+    const a = document.getElementById('ed-alca-'+lado); if(!a) return;
+    a.addEventListener('pointerdown', ev=>{
+      ev.preventDefault(); a.setPointerCapture && a.setPointerCapture(ev.pointerId);
+      const x0 = ev.clientX, m0 = ED.margens[lado]; const fator = CM*(ED.zoom/100);
+      const mover = e2=>{ const d = (e2.clientX - x0)/fator; let v = lado==='esq' ? m0 + d : m0 - d; v = Math.min(9, Math.max(0.5, Math.round(v*10)/10)); ED.margens[lado] = v; const pg = edAreaDeEdicao(); const mm = ED.margens; pg.style.padding = `${mm.sup}cm ${mm.dir}cm ${mm.inf}cm ${mm.esq}cm`; a.style.left = ((lado==='esq'? v : 21-v)*CM).toFixed(1)+'px'; const z = r.querySelectorAll('.zona')[lado==='esq'?0:1]; if(z) z.style.width = (v*CM).toFixed(1)+'px'; };
+      const soltar = ()=>{ a.removeEventListener('pointermove', mover); a.removeEventListener('pointerup', soltar); edMarcarSujo(); edDesenharRegua(); edAtualizarEstado(); };
+      a.addEventListener('pointermove', mover); a.addEventListener('pointerup', soltar);
+    });
+  });
+}
+function edMargemPreset(k){
+  document.getElementById('ed-sel-margem').selectedIndex = 0;
+  if(k==='custom'){ edMargensModal(); return; }
+  if(!ED_MARGENS[k]) return;
+  const p = ED_MARGENS[k]; ED.margens = {esq:p.esq, dir:p.dir, sup:p.sup, inf:p.inf}; edAplicarMargens(); edMarcarSujo();
+}
+function edMargensModal(){
+  const m = ED.margens; const campo = (id,rot,v)=>`<div class="field"><label>${rot} (cm)</label><input type="number" step="0.1" min="0" max="8" id="edm-${id}" value="${v}"></div>`;
+  openModal('Margens da página', `<div class="field-row">${campo('sup','Superior',m.sup)}${campo('inf','Inferior',m.inf)}</div><div class="field-row">${campo('esq','Esquerda',m.esq)}${campo('dir','Direita',m.dir)}</div>`, ()=>{
+    const v = k=>{ const n = parseFloat(String(document.getElementById('edm-'+k).value).replace(',','.')); return isFinite(n)? Math.min(8,Math.max(0,Math.round(n*100)/100)) : ED.margens[k]; };
+    ED.margens = {esq:v('esq'), dir:v('dir'), sup:v('sup'), inf:v('inf')}; edAplicarMargens(); edMarcarSujo(); closeModal();
+  });
+}
+function edZoom(z){ ED.zoom = parseInt(z,10)||100; const el = document.getElementById('ed-zoom'); if(el) el.style.zoom = String(ED.zoom/100); }
+
+/* ---------- comandos ---------- */
+function edGuardarSelecao(){
+  const pg = edAreaDeEdicao(); const s = window.getSelection && window.getSelection();
+  if(pg && s && s.rangeCount && pg.contains(s.anchorNode)) ED.range = s.getRangeAt(0).cloneRange();
+}
+function edFocar(){
+  const pg = edAreaDeEdicao(); if(!pg) return; pg.focus();
+  const s = window.getSelection && window.getSelection();
+  if(ED.range && s){ try{ s.removeAllRanges(); s.addRange(ED.range); }catch(e){} }
+}
+function edMarcarSujo(){ ED.sujo = true; const e = document.getElementById('ed-st-estado'); if(e) e.textContent = 'Alterações não salvas'; }
+function edCmd(cmd, valor){
+  edFocar();
+  try{ document.execCommand('styleWithCSS', false, true); }catch(e){}
+  try{ document.execCommand(cmd, false, valor===undefined? null : valor); }catch(e){}
+  edNormalizarTamanhos(); edGuardarSelecao(); edMarcarSujo(); edAtualizarEstado();
+}
+function edFonte(f){ if(f) edCmd('fontName', f); }
+function edTamanho(pt){ ED.tamanhoPendente = parseFloat(pt); if(!(ED.tamanhoPendente>0)) return; edCmd('fontSize', '7'); }
+function edNormalizarTamanhos(){
+  const pg = edAreaDeEdicao(); if(!pg || !(ED.tamanhoPendente>0)) return;
+  const pt = ED.tamanhoPendente+'pt';
+  pg.querySelectorAll('font[size="7"]').forEach(f=>{ const s = document.createElement('span'); s.style.fontSize = pt; while(f.firstChild) s.appendChild(f.firstChild); f.replaceWith(s); });
+  pg.querySelectorAll('span[style*="xxx-large"]').forEach(s=>{ s.style.fontSize = pt; });
+}
+function edEstilo(tag){ if(tag) edCmd('formatBlock', tag==='p' ? 'p' : tag); }
+function edBlocosSel(){
+  const pg = edAreaDeEdicao(); if(!pg) return []; edFocar();
+  const s = window.getSelection(); if(!s || !s.rangeCount) return [];
+  const r = s.getRangeAt(0); const seletor = 'p,div,h1,h2,h3,h4,h5,h6,li,blockquote';
+  let blocos = Array.from(pg.querySelectorAll(seletor)).filter(b=>r.intersectsNode(b) && !b.querySelector(seletor));
+  if(!blocos.length){ const n = r.startContainer; const b = (n.nodeType===1? n : n.parentElement).closest(seletor); if(b && pg.contains(b) && b!==pg) blocos = [b]; }
+  return blocos;
+}
+function edEspacamento(prop, valor){ if(!valor) return; const bl = edBlocosSel(); bl.forEach(b=>{ b.style[prop] = valor; }); if(bl.length){ edMarcarSujo(); edAtualizarEstado(); } else showToast('Clique no parágrafo (ou selecione o texto) antes.'); }
+function edRecuo(dir){
+  edBlocosSel().forEach(b=>{ const atual = parseFloat(b.style.marginLeft)||0; const novo = Math.max(0, Math.round((atual + dir*1.25)*100)/100); b.style.marginLeft = novo ? novo+'cm' : ''; });
+  edMarcarSujo();
+}
+function edPrimeiraLinha(){ edBlocosSel().forEach(b=>{ b.style.textIndent = (parseFloat(b.style.textIndent)||0) ? '' : '1.25cm'; }); edMarcarSujo(); }
+function edQuebraPagina(){ edFocar(); document.execCommand('insertHTML', false, '<div style="page-break-after:always;height:0"></div><p><br></p>'); edMarcarSujo(); }
+function edInserirImagem(inp){
+  const f = inp.files && inp.files[0]; inp.value = ''; if(!f) return;
+  if(f.size > 1500000){ showToast('Imagem grande demais (limite 1,5 MB). Reduza a imagem e tente de novo.'); return; }
+  const rd = new FileReader();
+  rd.onload = ()=>{ edFocar(); document.execCommand('insertHTML', false, `<img src="${rd.result}" style="max-width:100%">`); edMarcarSujo(); };
+  rd.readAsDataURL(f);
+}
+function edTabelaModal(){
+  openModal('Inserir tabela', `<div class="field-row"><div class="field"><label>Linhas</label><input type="number" id="edt-l" min="1" max="50" value="3"></div><div class="field"><label>Colunas</label><input type="number" id="edt-c" min="1" max="12" value="3"></div></div>`, ()=>{
+    const l = Math.min(50, Math.max(1, parseInt(document.getElementById('edt-l').value)||3)), c = Math.min(12, Math.max(1, parseInt(document.getElementById('edt-c').value)||3));
+    let h = '<table style="border-collapse:collapse;width:100%">'; for(let i=0;i<l;i++){ h += '<tr>'; for(let j=0;j<c;j++) h += '<td style="border:1px solid #000;padding:2pt 4pt;vertical-align:top"><br></td>'; h += '</tr>'; } h += '</table><p><br></p>';
+    closeModal(); edFocar(); document.execCommand('insertHTML', false, h); edMarcarSujo();
+  });
+}
+function edTabelaAcao(acao){
+  const pg = edAreaDeEdicao(); edFocar(); const s = window.getSelection(); if(!s || !s.rangeCount) return;
+  const n = s.anchorNode; const td = (n && (n.nodeType===1? n : n.parentElement)) ? (n.nodeType===1? n : n.parentElement).closest('td,th') : null;
+  if(!td || !pg.contains(td)){ showToast('Clique dentro de uma célula da tabela.'); return; }
+  const tr = td.parentElement, tabela = td.closest('table'); const idx = Array.from(tr.children).indexOf(td);
+  if(acao==='addRow'){ const nova = tr.cloneNode(true); Array.from(nova.children).forEach(c=>{ c.innerHTML = '<br>'; c.removeAttribute('rowspan'); }); tr.after(nova); }
+  else if(acao==='addCol'){ Array.from(tabela.rows).forEach(r=>{ const ref = r.children[idx]; if(ref){ const c = ref.cloneNode(false); c.innerHTML='<br>'; c.removeAttribute('colspan'); ref.after(c); } }); }
+  else if(acao==='delRow'){ if(tabela.rows.length<=1) tabela.remove(); else tr.remove(); }
+  else if(acao==='delCol'){ if(tr.children.length<=1) tabela.remove(); else Array.from(tabela.rows).forEach(r=>{ if(r.children[idx]) r.children[idx].remove(); }); }
+  else if(acao==='delTable'){ tabela.remove(); }
+  edMarcarSujo(); edAtualizarEstado();
+}
+/* ---------- colar: limpa o HTML (Word, páginas da web) antes de entrar no texto ---------- */
+const ED_TAGS_OK = new Set(['P','DIV','SPAN','BR','B','STRONG','I','EM','U','S','STRIKE','SUB','SUP','H1','H2','H3','H4','H5','H6','UL','OL','LI','TABLE','THEAD','TBODY','TR','TD','TH','BLOCKQUOTE','HR','A','IMG','FONT']);
+const ED_ESTILOS_OK = ['font-family','font-size','font-weight','font-style','text-decoration','text-align','color','background-color','line-height','margin-top','margin-bottom','margin-left','margin-right','text-indent','vertical-align','border','border-top','border-bottom','border-left','border-right','width'];
+function edLimparColado(html){
+  const doc = new DOMParser().parseFromString(html, 'text/html'); const saida = document.createElement('div');
+  const copia = (no, pai)=>{
+    no.childNodes.forEach(f=>{
+      if(f.nodeType===3){ pai.appendChild(document.createTextNode(f.data)); return; }
+      if(f.nodeType!==1) return;
+      const tag = f.tagName;
+      if(['SCRIPT','STYLE','META','LINK','HEAD','TITLE','IFRAME','OBJECT','EMBED'].includes(tag)) return;
+      if(!ED_TAGS_OK.has(tag)){ copia(f, pai); return; }
+      const novo = document.createElement(tag.toLowerCase());
+      if(tag==='A'){ const h = f.getAttribute('href')||''; if(/^(https?:|mailto:|tel:)/i.test(h)) novo.setAttribute('href', h); }
+      if(tag==='IMG'){ const s = f.getAttribute('src')||''; if(!/^data:image\/(png|jpe?g|gif|webp);base64,/i.test(s)) return; novo.setAttribute('src', s); }
+      ['colspan','rowspan'].forEach(a=>{ if(f.getAttribute(a)) novo.setAttribute(a, f.getAttribute(a)); });
+      const st = []; (f.getAttribute('style')||'').split(';').forEach(par=>{ const i = par.indexOf(':'); if(i<0) return; const k = par.slice(0,i).trim().toLowerCase(), v = par.slice(i+1).trim(); if(ED_ESTILOS_OK.includes(k) && !/url\(|expression|javascript|mso-/i.test(v)) st.push(k+':'+v); });
+      if(st.length) novo.setAttribute('style', st.join(';'));
+      pai.appendChild(novo); copia(f, novo);
+    });
+  };
+  copia(doc.body, saida); return saida.innerHTML;
+}
+function edColar(ev){
+  const cd = ev.clipboardData; if(!cd) return;
+  const html = cd.getData('text/html');
+  ev.preventDefault();
+  if(html){ document.execCommand('insertHTML', false, edLimparColado(html)); }
+  else { document.execCommand('insertText', false, cd.getData('text/plain')); }
+  edNormalizarTamanhos(); edMarcarSujo(); edAtualizarEstado();
+}
+function edAtualizarEstado(){
+  const pg = edAreaDeEdicao(); if(!pg) return;
+  const txt = (pg.innerText||pg.textContent||'').trim();
+  const palavras = txt ? txt.split(/\s+/).length : 0;
+  const a4 = 29.7*37.7953; const pgs = Math.max(1, Math.ceil(pg.scrollHeight / a4 - 0.02));
+  const p = document.getElementById('ed-st-palavras'); if(p) p.textContent = palavras+' palavra'+(palavras===1?'':'s');
+  const q = document.getElementById('ed-st-paginas'); if(q) q.textContent = pgs+' página'+(pgs===1?'':'s')+' (aprox.)';
+}
+function edLerCamposLateral(){
+  if(!ED.doc || ED.doc.kind!=='peticao') return;
+  const g = id=>{ const e = document.getElementById(id); return e? e.value : undefined; };
+  if(g('ed-p-fatos')!==undefined) ED.doc.fatos = g('ed-p-fatos');
+  if(g('ed-p-pedidos')!==undefined) ED.doc.pedidos = g('ed-p-pedidos');
+  if(g('ed-p-valor')!==undefined) ED.doc.valorCausa = g('ed-p-valor');
+  if(g('ed-p-area')!==undefined) ED.doc.area = g('ed-p-area');
+  if(g('ed-p-tipoacao')!==undefined) ED.doc.tipoAcao = g('ed-p-tipoacao');
+}
+function edInserirCampoPeticao(campo){
+  edLerCamposLateral(); const d = edDicionario();
+  const texto = campo==='fatos' ? d.fatos : campo==='pedidos' ? d.pedidos : (d.valor_causa ? d.valor_causa+' ('+d.valor_causa_extenso+')' : '');
+  if(!texto){ showToast('Preencha o campo antes de inserir.'); return; }
+  edFocar();
+  const html = texto.split('\n').filter(l=>l.trim()).map(l=>`<p style="text-align:justify;text-indent:1.25cm">${escapeHtml(l)}</p>`).join('');
+  document.execCommand('insertHTML', false, html); edMarcarSujo();
+}
+function edRestaurarModelo(){
+  if(!confirm('Voltar o texto ao modelo como foi aberto? As edições não salvas serão descartadas.')) return;
+  const pg = edAreaDeEdicao(); pg.innerHTML = ED.htmlBase || '<p><br></p>'; ED.preenchidoCom = ''; edMarcarSujo(); edAtualizarEstado();
+}
+
+/* ---------- salvar / exportar ---------- */
+function edHtmlAtual(){
+  const pg = edAreaDeEdicao(); const clone = pg.cloneNode(true);
+  clone.querySelectorAll('font[size="7"]').forEach(f=>{ const s = document.createElement('span'); while(f.firstChild) s.appendChild(f.firstChild); f.replaceWith(s); });
+  return clone.innerHTML;
+}
+function edDadosParaSalvar(){
+  edLerCamposLateral();
+  const d = ED.doc;
+  const corpo = { titulo: (document.getElementById('ed-titulo').value||'').trim() || 'Sem título', html: edHtmlAtual(), margens: ED.margens, baseFonte: ED.base.fonte, baseTamanho: ED.base.tam, clienteId: d.clienteId||'', processoId: d.processoId||'' };
+  if(d.kind==='peticao'){ Object.assign(corpo, { area:d.area||'Outros', tipoAcao:d.tipoAcao||'', fatos:d.fatos||'', pedidos:d.pedidos||'', valorCausa:d.valorCausa||'' }); }
+  else { const t = document.getElementById('ed-d-tipo'); corpo.tipo = t? t.value : (d.tipo||''); }
+  return corpo;
+}
+async function edSalvar(){
+  const d = ED.doc; const corpo = edDadosParaSalvar();
+  if(!d.clienteId && ED.preenchidoCom && ED.clienteSel){
+    if(!confirm('Você aplicou dados de um cliente neste MODELO. Salvar aqui vai sobrescrever o modelo com esses dados.\n\nOK = sobrescrever o modelo mesmo assim.\nCancelar = volte e use "Salvar cópia" (recomendado).')) return;
+  }
+  try{
+    ED.doc = Object.assign({}, d, await apiFetch('/api/editor/docs/'+d.id, { method:'PUT', body: JSON.stringify(corpo) }));
+    if(!d.clienteId) ED.htmlBase = ED.preenchidoCom ? ED.htmlBase : ED.doc.html;
+    ED.sujo = false; const e = document.getElementById('ed-st-estado'); if(e) e.textContent = 'Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+    showToast('Salvo.');
+  }catch(e){ showToast(e.message||'Não foi possível salvar.'); }
+}
+async function edSalvarCopia(){
+  const d = ED.doc; const corpo = edDadosParaSalvar();
+  const c = (DB.clientes||[]).find(x=>x.id===ED.clienteSel);
+  if(c){ corpo.clienteId = c.id; corpo.processoId = ED.processoSel||''; corpo.titulo = corpo.titulo.replace(/\s+—\s+.+$/, '') + ' — ' + c.nome; }
+  else corpo.titulo = corpo.titulo + ' (cópia)';
+  corpo.kind = d.kind;
+  try{
+    const novo = await apiFetch('/api/editor/docs', { method:'POST', body: JSON.stringify(corpo) });
+    ED.doc = novo; ED.sujo = false; document.getElementById('ed-titulo').value = novo.titulo;
+    showToast('Cópia salva'+(c? ' para '+c.nome : '')+'. O modelo original foi mantido.');
+  }catch(e){ showToast(e.message||'Não foi possível salvar a cópia.'); }
+}
+function edBaixarWord(){
+  const corpo = edDadosParaSalvar();
+  baixarArquivoPost('/api/editor/exportar-doc', { titulo:corpo.titulo, html:corpo.html, margens:corpo.margens, baseFonte:corpo.baseFonte, baseTamanho:corpo.baseTamanho }, (corpo.titulo||'Documento')+'.doc');
+}
+function edImprimir(){
+  const corpo = edDadosParaSalvar(); const m = corpo.margens;
+  const f = document.createElement('iframe'); f.style.cssText = 'position:fixed; right:0; bottom:0; width:0; height:0; border:0;';
+  document.body.appendChild(f);
+  const doc = f.contentWindow.document; doc.open();
+  doc.write(`<!doctype html><html><head><meta charset="utf-8"><title> </title><style>@page{size:A4; margin:${m.sup}cm ${m.dir}cm ${m.inf}cm ${m.esq}cm;} body{margin:0; font-family:'${ED.base.fonte}',serif; font-size:${ED.base.tam}pt; line-height:1.15; color:#000;} p{margin:0;} table{border-collapse:collapse;} img{max-width:100%;}</style></head><body>${corpo.html}</body></html>`);
+  doc.close();
+  setTimeout(()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ showToast('Não foi possível abrir a impressão.'); } setTimeout(()=>f.remove(), 4000); }, 300);
+}
+
+/* ============================================================
+   CONTADOR DE DIAS (Cálculo Jurídico)
+   Motor puro (datas em ISO, meio-dia UTC) + tela. Regimes:
+     1 = processual em dias úteis (CPC 219/224, Lei 9.099 art. 12-A, CLT 775)
+     2 = dias corridos (processo penal CPP 798; processo administrativo Lei 9.784 art. 66)
+     3 = prazo material (prescrição/decadência — CC 132, Lei 810/1949), em dias, meses ou anos
+   ============================================================ */
+function cdD(iso){ return new Date(iso+'T12:00:00Z'); }
+function cdISO(d){ return d.toISOString().slice(0,10); }
+function cdAdd(iso, n){ const d = cdD(iso); d.setUTCDate(d.getUTCDate()+n); return cdISO(d); }
+function cdPascoa(ano){
+  const a=ano%19, b=Math.floor(ano/100), c=ano%100, d=Math.floor(b/4), e=b%4, f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3);
+  const h=(19*a+b-d-g+15)%30, i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7, m=Math.floor((a+11*h+22*l)/451);
+  const mes=Math.floor((h+l-7*m+114)/31), dia=((h+l-7*m+114)%31)+1;
+  return `${ano}-${String(mes).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
+}
+const CD_DIAS_SEMANA = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+function cdSemana(iso){ return CD_DIAS_SEMANA[cdD(iso).getUTCDay()]; }
+function cdFeriadosDoAno(ano, opc){
+  const m = {};
+  m[`${ano}-01-01`]='Confraternização Universal'; m[`${ano}-04-21`]='Tiradentes'; m[`${ano}-05-01`]='Dia do Trabalho';
+  m[`${ano}-09-07`]='Independência do Brasil'; m[`${ano}-10-12`]='Nossa Senhora Aparecida'; m[`${ano}-11-02`]='Finados';
+  m[`${ano}-11-15`]='Proclamação da República'; m[`${ano}-11-20`]='Consciência Negra'; m[`${ano}-12-25`]='Natal';
+  const pas = cdPascoa(ano);
+  if(opc.sextaSanta) m[cdAdd(pas,-2)] = 'Sexta-feira Santa';
+  if(opc.carnaval){ m[cdAdd(pas,-48)]='Carnaval (segunda)'; m[cdAdd(pas,-47)]='Carnaval (terça)'; }
+  if(opc.corpus) m[cdAdd(pas,60)] = 'Corpus Christi';
+  if(opc.bahia) m[`${ano}-07-02`] = 'Independência da Bahia (2 de julho)';
+  if(opc.servidor) m[`${ano}-10-28`] = 'Dia do Servidor Público';
+  return m;
+}
+function cdMotivoNaoUtil(iso, opc){
+  const dow = cdD(iso).getUTCDay();
+  if(dow===0) return 'Domingo';
+  if(dow===6) return 'Sábado';
+  const ano = parseInt(iso.slice(0,4),10);
+  const fer = cdFeriadosDoAno(ano, opc)[iso];
+  if(fer) return 'Feriado: '+fer;
+  if((opc.extras||[]).includes(iso)) return 'Feriado local / suspensão informada';
+  return '';
+}
+function cdEmRecesso(iso, opc){
+  if(!opc.recesso) return false;
+  const mes = parseInt(iso.slice(5,7),10), dia = parseInt(iso.slice(8,10),10);
+  return (mes===12 && dia>=20) || (mes===1 && dia<=20);
+}
+function cdProximoUtil(iso, opc){ let x = cdAdd(iso,1); while(cdMotivoNaoUtil(x,opc) || cdEmRecesso(x,opc)) x = cdAdd(x,1); return x; }
+function cdAddMeses(iso, meses){
+  const [a,m,d] = iso.split('-').map(Number);
+  const total = (a*12 + (m-1)) + meses; const na = Math.floor(total/12), nm = (total%12)+1;
+  const ultimo = new Date(Date.UTC(na, nm, 0)).getUTCDate();
+  if(d<=ultimo) return `${na}-${String(nm).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  // Lei 810/1949, art. 3º: sem dia correspondente, o prazo finda no primeiro dia subsequente
+  return cdAdd(`${na}-${String(nm).padStart(2,'0')}-${String(ultimo).padStart(2,'0')}`, 1);
+}
+/** Calcula o prazo. p = {termo, quantidade, unidade('dias'|'meses'|'anos'), regime(1|2|3), origem('ciencia'|'dje'|'portal'), mult, opc} */
+function cdCalcularPrazo(p){
+  const opc = p.opc || {}; const avisos = []; const linhas = [];
+  let termo = p.termo; const passos = [];
+  if(!termo || !(p.quantidade>0)) return {ok:false, erro:'Informe a data inicial e a quantidade.'};
+  if(p.regime===1){
+    if(p.origem==='dje'){
+      const pub = cdProximoUtil(termo, opc);
+      passos.push(`Disponibilização no DJe: ${cdFmt(termo)} (${cdSemana(termo)}) → publicação no 1º dia útil seguinte: ${cdFmt(pub)} (${cdSemana(pub)}) — CPC, art. 224, §2º.`);
+      termo = pub;
+    } else if(p.origem==='portal'){
+      let ciencia = cdAdd(termo,10);
+      passos.push(`Intimação enviada pelo portal em ${cdFmt(termo)}; sem consulta, considera-se feita 10 dias corridos depois: ${cdFmt(ciencia)} (Lei 11.419/2006, art. 5º, §3º).`);
+      if(cdMotivoNaoUtil(ciencia,opc) || cdEmRecesso(ciencia,opc)){
+        const motivo = cdMotivoNaoUtil(ciencia,opc) || 'Recesso forense';
+        let prox = ciencia; while(cdMotivoNaoUtil(prox,opc) || cdEmRecesso(prox,opc)) prox = cdAdd(prox,1);
+        passos.push(`Cai em dia sem expediente (${motivo}): ciência no 1º dia útil seguinte, ${cdFmt(prox)} (art. 5º, §2º).`);
+        ciencia = prox;
+      }
+      termo = ciencia;
+    }
+  }
+  let dia1, mult = p.mult>1 ? p.mult : 1, n = p.quantidade;
+  if(p.regime===1) n = n*mult; else mult = 1;
+  let finalISO, finalBruto = null; const contados = []; const ignorados = [];
+  if(p.regime===3 && p.unidade!=='dias'){
+    dia1 = cdAdd(termo,1);
+    finalBruto = cdAddMeses(termo, p.unidade==='anos' ? n*12 : n);
+    finalISO = finalBruto;
+    while(cdMotivoNaoUtil(finalISO,opc)) finalISO = cdAdd(finalISO,1);
+  } else {
+    const uteis = p.regime===1;
+    dia1 = uteis ? cdProximoUtil(termo,opc) : cdAdd(termo,1);
+    let x = dia1, guarda = 0;
+    if(uteis){ /* dia1 já é útil */ }
+    else { while(cdEmRecesso(x,opc)){ ignorados.push({iso:x, motivo:'Recesso forense (suspensão)'}); x = cdAdd(x,1); } }
+    while(contados.length < n && guarda++ < 5000){
+      const mot = cdMotivoNaoUtil(x,opc), rec = cdEmRecesso(x,opc);
+      if(uteis){
+        if(mot || rec) ignorados.push({iso:x, motivo: rec && !mot ? 'Recesso forense (suspensão)' : mot});
+        else contados.push(x);
+      } else {
+        if(rec) ignorados.push({iso:x, motivo:'Recesso forense (suspensão)'});
+        else contados.push(x);
+      }
+      if(contados.length < n) x = cdAdd(x,1);
+    }
+    finalBruto = contados[contados.length-1];
+    finalISO = finalBruto;
+    if(!uteis){ while(cdMotivoNaoUtil(finalISO,opc)) finalISO = cdAdd(finalISO,1); }
+  }
+  if(finalBruto && finalISO!==finalBruto) avisos.push(`O último dia (${cdFmt(finalBruto)}, ${cdSemana(finalBruto)} — ${cdMotivoNaoUtil(finalBruto,opc)}) não tem expediente; o prazo é prorrogado para o próximo dia útil (${cdFmt(finalISO)}).`);
+  return {ok:true, termo, dia1, n, mult, finalISO, finalBruto, contados, ignorados, passos, avisos};
+}
+function cdFmt(iso){ return iso.split('-').reverse().join('/'); }
+function cdEntreDatas(a, b, incluirInicio, opc){
+  if(!a||!b) return null;
+  let ini = a, fim = b; const inverso = ini>fim; if(inverso){ const t=ini; ini=fim; fim=t; }
+  let corridos = 0, uteis = 0, fds = 0, feriados = 0, recesso = 0; let x = incluirInicio ? ini : cdAdd(ini,1);
+  const listaFeriados = [];
+  while(x<=fim){
+    corridos++;
+    const mot = cdMotivoNaoUtil(x,opc), dow = cdD(x).getUTCDay();
+    if(dow===0||dow===6) fds++; else if(mot){ feriados++; listaFeriados.push(cdFmt(x)+' — '+mot.replace('Feriado: ','')); }
+    else if(cdEmRecesso(x,opc)) recesso++;
+    else uteis++;
+    x = cdAdd(x,1);
+  }
+  return {corridos, uteis, fds, feriados, recesso, listaFeriados, inverso};
+}
+/* ---------- biblioteca de prazos ---------- */
+const CD_PRAZOS = [
+  // CPC — recursos
+  {g:'Recursos (CPC)', n:'Apelação', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.009'},
+  {g:'Recursos (CPC)', n:'Agravo de instrumento', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.015'},
+  {g:'Recursos (CPC)', n:'Agravo interno', q:15, r:1, f:'CPC, art. 1.021, §2º'},
+  {g:'Recursos (CPC)', n:'Embargos de declaração', q:5, r:1, f:'CPC, art. 1.023'},
+  {g:'Recursos (CPC)', n:'Recurso ordinário constitucional', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.028'},
+  {g:'Recursos (CPC)', n:'Recurso especial', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.029'},
+  {g:'Recursos (CPC)', n:'Recurso extraordinário', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.029'},
+  {g:'Recursos (CPC)', n:'Agravo em recurso especial / extraordinário', q:15, r:1, f:'CPC, art. 1.042, §1º, c/c art. 1.003, §5º'},
+  {g:'Recursos (CPC)', n:'Embargos de divergência', q:15, r:1, f:'CPC, arts. 1.003, §5º, e 1.043'},
+  {g:'Recursos (CPC)', n:'Contrarrazões / resposta ao recurso', q:15, r:1, f:'CPC, art. 1.003, §5º (e arts. 1.010, §1º, e 1.019, II)'},
+  // CPC — atos das partes
+  {g:'Resposta e atos das partes (CPC)', n:'Contestação', q:15, r:1, f:'CPC, art. 335'},
+  {g:'Resposta e atos das partes (CPC)', n:'Réplica à contestação', q:15, r:1, f:'CPC, arts. 350 e 351'},
+  {g:'Resposta e atos das partes (CPC)', n:'Contestação à reconvenção', q:15, r:1, f:'CPC, art. 343, §1º'},
+  {g:'Resposta e atos das partes (CPC)', n:'Emenda da petição inicial', q:15, r:1, f:'CPC, art. 321'},
+  {g:'Resposta e atos das partes (CPC)', n:'Manifestação em geral (quando a lei não fixa prazo)', q:5, r:1, f:'CPC, art. 218, §3º'},
+  {g:'Resposta e atos das partes (CPC)', n:'Manifestação sobre laudo pericial', q:15, r:1, f:'CPC, art. 477, §1º'},
+  {g:'Resposta e atos das partes (CPC)', n:'Alegações finais escritas (memoriais)', q:15, r:1, f:'CPC, art. 364, §2º'},
+  {g:'Resposta e atos das partes (CPC)', n:'Embargos à ação monitória', q:15, r:1, f:'CPC, art. 702'},
+  // Execução
+  {g:'Execução e cumprimento de sentença', n:'Pagamento voluntário no cumprimento de sentença', q:15, r:1, f:'CPC, art. 523'},
+  {g:'Execução e cumprimento de sentença', n:'Impugnação ao cumprimento de sentença', q:15, r:1, f:'CPC, art. 525'},
+  {g:'Execução e cumprimento de sentença', n:'Impugnação da Fazenda Pública ao cumprimento de sentença', q:30, r:1, f:'CPC, art. 535 (prazo próprio — não se dobra)', proprio:true},
+  {g:'Execução e cumprimento de sentença', n:'Pagamento na execução de título extrajudicial', q:3, r:1, f:'CPC, art. 829'},
+  {g:'Execução e cumprimento de sentença', n:'Embargos à execução', q:15, r:1, f:'CPC, art. 915'},
+  {g:'Execução e cumprimento de sentença', n:'Embargos da Fazenda Pública à execução', q:30, r:1, f:'CPC, art. 910 c/c art. 535 (conferir) — prazo próprio', proprio:true},
+  {g:'Execução e cumprimento de sentença', n:'Embargos à execução fiscal', q:30, r:1, f:'Lei 6.830/1980, art. 16'},
+  // Juizados
+  {g:'Juizados Especiais', n:'Recurso inominado (JEC)', q:10, r:1, f:'Lei 9.099/1995, art. 42; dias úteis: art. 12-A (Lei 13.728/2018)', juizado:true},
+  {g:'Juizados Especiais', n:'Contrarrazões ao recurso inominado (JEC)', q:10, r:1, f:'Lei 9.099/1995, art. 42, §2º', juizado:true},
+  {g:'Juizados Especiais', n:'Embargos de declaração (JEC)', q:5, r:1, f:'Lei 9.099/1995, art. 49', juizado:true},
+  {g:'Juizados Especiais', n:'Recurso inominado (Juizado Especial da Fazenda Pública)', q:10, r:1, f:'Lei 12.153/2009 c/c Lei 9.099/1995, art. 42 — sem prazo diferenciado para a Fazenda (Lei 12.153/2009, art. 7º)', juizado:true},
+  {g:'Juizados Especiais', n:'Recurso inominado (Juizado Especial Federal)', q:10, r:1, f:'Lei 10.259/2001 c/c Lei 9.099/1995, art. 42 — sem prazo diferenciado para a Fazenda (Lei 10.259/2001, art. 9º)', juizado:true},
+  // Mandado de segurança
+  {g:'Mandado de segurança', n:'Impetração do mandado de segurança (decadência)', q:120, r:3, u:'dias', f:'Lei 12.016/2009, art. 23'},
+  {g:'Mandado de segurança', n:'Informações da autoridade coatora', q:10, r:1, f:'Lei 12.016/2009, art. 7º, I (conferir a contagem adotada pelo juízo)', proprio:true},
+  {g:'Mandado de segurança', n:'Apelação em mandado de segurança', q:15, r:1, f:'Lei 12.016/2009, art. 14 c/c CPC, art. 1.003, §5º'},
+  // Trabalhista
+  {g:'Trabalhista (CLT)', n:'Recurso ordinário', q:8, r:1, f:'CLT, art. 895; dias úteis: art. 775'},
+  {g:'Trabalhista (CLT)', n:'Recurso de revista', q:8, r:1, f:'CLT, art. 896; dias úteis: art. 775'},
+  {g:'Trabalhista (CLT)', n:'Agravo de petição', q:8, r:1, f:'CLT, art. 897, a'},
+  {g:'Trabalhista (CLT)', n:'Agravo de instrumento (trabalhista)', q:8, r:1, f:'CLT, art. 897, b'},
+  {g:'Trabalhista (CLT)', n:'Embargos de declaração (trabalhista)', q:5, r:1, f:'CLT, art. 897-A'},
+  {g:'Trabalhista (CLT)', n:'Embargos à execução (trabalhista)', q:5, r:1, f:'CLT, art. 884'},
+  {g:'Trabalhista (CLT)', n:'Impugnação à sentença de liquidação', q:10, r:1, f:'CLT, art. 879, §2º'},
+  // Penal
+  {g:'Processo penal', n:'Apelação criminal (interposição)', q:5, r:2, f:'CPP, art. 593; prazos contínuos: art. 798'},
+  {g:'Processo penal', n:'Razões da apelação criminal', q:8, r:2, f:'CPP, art. 600'},
+  {g:'Processo penal', n:'Resposta à acusação', q:10, r:2, f:'CPP, art. 396'},
+  {g:'Processo penal', n:'Recurso em sentido estrito', q:5, r:2, f:'CPP, art. 586'},
+  {g:'Processo penal', n:'Embargos de declaração (CPP)', q:2, r:2, f:'CPP, art. 619'},
+  {g:'Processo penal', n:'Agravo em execução penal', q:5, r:2, f:'Súmula 700 do STF'},
+  {g:'Processo penal', n:'Queixa-crime / representação (decadência)', q:6, r:3, u:'meses', f:'CPP, art. 38; CP, art. 103'},
+  // Administrativo / previdenciário
+  {g:'Administrativo e previdenciário', n:'Recurso administrativo (processo administrativo federal)', q:10, r:2, f:'Lei 9.784/1999, arts. 59 e 66'},
+  {g:'Administrativo e previdenciário', n:'Recurso ao Conselho de Recursos da Previdência Social (INSS)', q:30, r:2, f:'Decreto 3.048/1999, art. 305 (conferir a redação vigente)'},
+  // Prescrição e decadência
+  {g:'Prescrição e decadência (material)', n:'Prescrição geral', q:10, r:3, u:'anos', f:'CC, art. 205'},
+  {g:'Prescrição e decadência (material)', n:'Reparação civil', q:3, r:3, u:'anos', f:'CC, art. 206, §3º, V'},
+  {g:'Prescrição e decadência (material)', n:'Pretensão de cobrança de dívidas líquidas constantes de instrumento', q:5, r:3, u:'anos', f:'CC, art. 206, §5º, I'},
+  {g:'Prescrição e decadência (material)', n:'Reparação por fato do produto/serviço (consumidor)', q:5, r:3, u:'anos', f:'CDC, art. 27'},
+  {g:'Prescrição e decadência (material)', n:'Vício aparente — serviço/produto não durável', q:30, r:3, u:'dias', f:'CDC, art. 26, I'},
+  {g:'Prescrição e decadência (material)', n:'Vício aparente — serviço/produto durável', q:90, r:3, u:'dias', f:'CDC, art. 26, II'},
+  {g:'Prescrição e decadência (material)', n:'Dívidas da Fazenda Pública (prescrição quinquenal)', q:5, r:3, u:'anos', f:'Decreto 20.910/1932, art. 1º'},
+  {g:'Prescrição e decadência (material)', n:'Revisão do ato de concessão de benefício previdenciário (decadência)', q:10, r:3, u:'anos', f:'Lei 8.213/1991, art. 103'},
+  {g:'Prescrição e decadência (material)', n:'Ação rescisória', q:2, r:3, u:'anos', f:'CPC, art. 975 (conta do trânsito em julgado da última decisão)'},
+  {g:'Prescrição e decadência (material)', n:'Créditos trabalhistas — prescrição bienal', q:2, r:3, u:'anos', f:'CF, art. 7º, XXIX (a partir da extinção do contrato)'},
+  {g:'Prescrição e decadência (material)', n:'Créditos trabalhistas — prescrição quinquenal', q:5, r:3, u:'anos', f:'CF, art. 7º, XXIX (retroage da data do ajuizamento)'},
+];
+const CD_MARCADORES = [
+  {v:'1', t:'Prazo simples (particular, empresa privada, sociedade de economia mista, empresa pública)', obs:'Sem prazo diferenciado. Sociedades de economia mista e empresas públicas exploradoras de atividade econômica não têm prazo em dobro (CF, art. 173, §1º, II). Há debate sobre estatais como os Correios — confira o caso.'},
+  {v:'2f', t:'Fazenda Pública — dobro (União, Estados, DF, Municípios, autarquias e fundações públicas)', obs:'CPC, art. 183: prazo em dobro para todas as manifestações processuais, com intimação pessoal. Não se aplica quando a lei fixar prazo próprio para a Fazenda (§2º) nem nos Juizados Especiais da Fazenda e Federais (Lei 12.153/2009, art. 7º; Lei 10.259/2001, art. 9º).'},
+  {v:'2m', t:'Ministério Público — dobro', obs:'CPC, art. 180: prazo em dobro, com intimação pessoal; não se aplica quando a lei fixar prazo próprio (§2º).'},
+  {v:'2d', t:'Defensoria Pública e Núcleos de Prática Jurídica — dobro', obs:'CPC, art. 186 (e §3º, para escritórios de assistência judiciária de faculdades de Direito); não se aplica quando a lei fixar prazo próprio (§4º).'},
+  {v:'2l', t:'Litisconsortes com advogados de escritórios distintos — dobro (só autos físicos)', obs:'CPC, art. 229: só vale em processo físico (§2º) e deixa de valer se um dos litisconsortes já tiver sido citado sem apresentar defesa, ou se só um deles tiver apresentado manifestação.'},
+  {v:'2t', t:'Fazenda Pública no processo do trabalho — recursos em dobro', obs:'Decreto-Lei 779/1969, art. 1º: prazo em dobro para recorrer (a contestação tem regra própria no mesmo artigo — confira antes de usar).'},
+];
+let CD_ESTADO = { aba:'prazo', preset:null, busca:'', grupo:'' };
+function cdOpcoesPadrao(regime){ return { sextaSanta:true, carnaval:false, corpus:false, bahia:false, servidor:false, recesso: regime===1, extras:[] }; }
+function formularioContadorDias(){
+  const grupos = Array.from(new Set(CD_PRAZOS.map(x=>x.g)));
+  const o = cdOpcoesPadrao(1);
+  const chk = (id, txt, on, dica)=>`<label style="display:flex; gap:6px; align-items:flex-start; font-size:12.5px; margin-bottom:4px;"><input type="checkbox" id="${id}" ${on?'checked':''} style="width:auto; margin-top:2px;" onchange="cdAtualizar()"> <span>${txt}${dica?`<span class="hint" style="display:block;">${dica}</span>`:''}</span></label>`;
+  return `<div class="cd-tela"><h3>⏱ Contador de dias</h3>
+    <div class="hint" style="margin-bottom:10px;">Conta prazos processuais e materiais, com os marcadores de prazo diferenciado (Fazenda Pública, Ministério Público, Defensoria...). É uma ferramenta de apoio: <strong>confira sempre o calendário do seu tribunal</strong> (feriados locais, suspensões e indisponibilidade do sistema) antes de confiar na data.</div>
+    <div class="pill-select" style="margin-bottom:12px;">
+      <button class="fin-tab active" id="cd-tab-prazo" onclick="cdAba('prazo')">Contar prazo</button>
+      <button class="fin-tab" id="cd-tab-entre" onclick="cdAba('entre')">Dias entre duas datas</button>
+    </div>
+    <div id="cd-painel-prazo">
+      <fieldset><legend>1. Qual é o prazo? (filtre pelo tipo de ato)</legend>
+        <div class="field-row">
+          <div class="field"><label>Buscar</label><input type="search" id="cd-busca" placeholder="Ex.: apelação, contestação, mandado, prescrição..." oninput="cdFiltrarPrazos()"></div>
+          <div class="field"><label>Área</label><select id="cd-grupo" onchange="cdFiltrarPrazos()"><option value="">Todas</option>${grupos.map(g=>`<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('')}</select></div>
+        </div>
+        <div id="cd-lista" style="max-height:170px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:4px;"></div>
+        <div class="hint" id="cd-preset-info" style="margin-top:6px;">Escolha um prazo da lista ou preencha manualmente abaixo.</div>
+      </fieldset>
+      <fieldset><legend>2. Contagem</legend>
+        <div class="field-row">
+          <div class="field"><label>Quantidade</label><input type="number" min="1" id="cd-qtd" value="15" oninput="cdAtualizar()"></div>
+          <div class="field"><label>Unidade</label><select id="cd-unidade" onchange="cdAtualizar()"><option value="dias">dias</option><option value="meses">meses</option><option value="anos">anos</option></select></div>
+        </div>
+        <div class="field"><label>Regime de contagem${ajuda('Processual em dias úteis: CPC (art. 219), Juizados (Lei 9.099, art. 12-A) e CLT (art. 775). Dias corridos: processo penal (CPP, art. 798) e processo administrativo (Lei 9.784, art. 66). Material: prescrição e decadência (CC, art. 132; meses e anos pela Lei 810/1949).')}</label>
+          <select id="cd-regime" onchange="cdMudouRegime()">
+            <option value="1">Processual — dias úteis (CPC / Juizados / CLT)</option>
+            <option value="2">Processual — dias corridos (penal / administrativo)</option>
+            <option value="3">Prazo material — prescrição e decadência (corridos, meses ou anos)</option>
+          </select></div>
+        <div class="field-row">
+          <div class="field"><label>Data inicial</label><input type="date" id="cd-data" value="${todayISO()}" oninput="cdAtualizar()"></div>
+          <div class="field" id="cd-origem-box"><label>O que essa data representa?</label><select id="cd-origem" onchange="cdAtualizar()">
+            <option value="ciencia">Ciência / intimação / juntada aos autos</option>
+            <option value="dje">Disponibilização no DJe (Diário de Justiça Eletrônico)</option>
+            <option value="portal">Envio de intimação pelo portal (ciência tácita em 10 dias)</option>
+          </select></div>
+        </div>
+      </fieldset>
+      <fieldset id="cd-marcadores-box"><legend>3. Quem pratica o ato? (prazo diferenciado)</legend>
+        ${CD_MARCADORES.map((m,i)=>`<label style="display:flex; gap:6px; align-items:flex-start; font-size:12.5px; margin-bottom:6px;"><input type="radio" name="cd-marc" value="${m.v}" ${i===0?'checked':''} style="width:auto; margin-top:2px;" onchange="cdAtualizar()"> <span>${escapeHtml(m.t)}<span class="hint" style="display:block;">${escapeHtml(m.obs)}</span></span></label>`).join('')}
+      </fieldset>
+      <fieldset><legend>4. Calendário considerado</legend>
+        <div class="hint" style="margin-bottom:6px;">Feriados nacionais fixos entram sempre. Marque só o que o tribunal do seu processo reconhece — na dúvida, deixe desmarcado: a data final sai mais cedo, o que é mais seguro.</div>
+        ${chk('cd-sexta','Sexta-feira Santa',o.sextaSanta)}
+        ${chk('cd-carnaval','Carnaval (segunda e terça)',o.carnaval,'Ponto facultativo — depende de ato do tribunal.')}
+        ${chk('cd-corpus','Corpus Christi',o.corpus,'Ponto facultativo — depende de ato do tribunal.')}
+        ${chk('cd-bahia','2 de julho — Independência da Bahia',o.bahia,'Feriado estadual (BA).')}
+        ${chk('cd-servidor','28 de outubro — Dia do Servidor Público',o.servidor,'Costuma haver suspensão de expediente; confira o ato do tribunal.')}
+        ${chk('cd-recesso','Recesso forense de 20/12 a 20/01 (suspende o prazo)',o.recesso,'CPC, art. 220 e CLT, art. 775-A. Não vale para prazos penais nem materiais.')}
+        <div class="field" style="margin-top:6px;"><label>Feriados locais / suspensões do tribunal (datas separadas por vírgula, ex.: 15/05/2026, 03/06/2026)</label><input id="cd-extras" placeholder="dd/mm/aaaa, dd/mm/aaaa" oninput="cdAtualizar()"></div>
+      </fieldset>
+      <div id="cd-resultado" style="margin-top:12px;"></div>
+    </div>
+    <div id="cd-painel-entre" style="display:none;">
+      <fieldset><legend>Período</legend>
+        <div class="field-row">
+          <div class="field"><label>De</label><input type="date" id="cd-e-ini" value="${todayISO()}" oninput="cdAtualizarEntre()"></div>
+          <div class="field"><label>Até</label><input type="date" id="cd-e-fim" value="${todayISO()}" oninput="cdAtualizarEntre()"></div>
+        </div>
+        <label style="display:flex; gap:6px; align-items:center; font-size:12.5px;"><input type="checkbox" id="cd-e-incl" style="width:auto;" onchange="cdAtualizarEntre()"> Contar também o dia inicial</label>
+        <div class="hint" style="margin-top:6px;">Usa o mesmo calendário marcado na aba "Contar prazo" (feriados e recesso).</div>
+      </fieldset>
+      <div id="cd-e-resultado" style="margin-top:12px;"></div>
+    </div></div>`;
+}
+function cdAba(aba){
+  CD_ESTADO.aba = aba;
+  document.getElementById('cd-painel-prazo').style.display = aba==='prazo' ? '' : 'none';
+  document.getElementById('cd-painel-entre').style.display = aba==='entre' ? '' : 'none';
+  document.getElementById('cd-tab-prazo').classList.toggle('active', aba==='prazo');
+  document.getElementById('cd-tab-entre').classList.toggle('active', aba==='entre');
+  if(aba==='entre') cdAtualizarEntre(); else cdAtualizar();
+}
+function cdIniciarTela(){
+  CD_ESTADO = { aba:'prazo', preset:null, busca:'', grupo:'' };
+  cdFiltrarPrazos(); cdMudouRegime(true);
+}
+function cdFiltrarPrazos(){
+  const q = normalizarBusca(document.getElementById('cd-busca').value).split(/\s+/).filter(Boolean);
+  const g = document.getElementById('cd-grupo').value;
+  const box = document.getElementById('cd-lista');
+  let atual = ''; let html = ''; let achou = 0;
+  CD_PRAZOS.forEach((p,i)=>{
+    if(g && p.g!==g) return;
+    if(!q.every(w=>normalizarBusca(p.n+' '+p.g+' '+p.f).includes(w))) return;
+    achou++;
+    if(p.g!==atual){ atual = p.g; html += `<div style="font-size:11px; font-weight:700; color:var(--gold-dark); padding:6px 6px 2px;">${escapeHtml(p.g)}</div>`; }
+    const un = p.u || 'dias';
+    html += `<div class="list-row" style="cursor:pointer; padding:6px 8px; ${CD_ESTADO.preset===i?'background:var(--gold-light, #f6ecd0);':''}" onclick="cdEscolherPrazo(${i})"><div style="font-size:12.5px;">${escapeHtml(p.n)} <strong>— ${p.q} ${un}${p.r===1?' úteis':''}</strong></div></div>`;
+  });
+  box.innerHTML = achou ? html : '<div class="empty" style="padding:10px;">Nenhum prazo encontrado. Preencha a quantidade manualmente abaixo.</div>';
+}
+function cdEscolherPrazo(i){
+  const p = CD_PRAZOS[i]; CD_ESTADO.preset = i;
+  document.getElementById('cd-qtd').value = p.q;
+  document.getElementById('cd-regime').value = String(p.r);
+  cdMudouRegime(true);
+  document.getElementById('cd-unidade').value = p.u || 'dias';
+  document.getElementById('cd-preset-info').innerHTML = `<strong>${escapeHtml(p.n)}</strong> — ${escapeHtml(p.f)}${p.proprio?'<br>Prazo fixado em lei para o ente público: não se aplica o dobro.':''}${p.juizado?'<br>Juizados Especiais: não há prazo diferenciado para a Fazenda Pública.':''}`;
+  cdFiltrarPrazos(); cdAtualizar();
+}
+function cdMudouRegime(semAtualizar){
+  const r = parseInt(document.getElementById('cd-regime').value,10);
+  document.getElementById('cd-recesso').checked = (r===1);
+  document.getElementById('cd-origem-box').style.display = r===1 ? '' : 'none';
+  document.getElementById('cd-marcadores-box').style.display = r===1 ? '' : 'none';
+  const un = document.getElementById('cd-unidade');
+  if(r!==3){ un.value = 'dias'; }
+  Array.from(un.options).forEach(o=>{ o.disabled = (r!==3 && o.value!=='dias'); });
+  if(semAtualizar!==true) cdAtualizar();
+}
+function cdLerOpcoes(){
+  const extras = (document.getElementById('cd-extras').value||'').split(/[,;\n]+/).map(t=>t.trim()).filter(Boolean).map(t=>{ const m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(t); return m? `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}` : null; }).filter(Boolean);
+  return { sextaSanta:document.getElementById('cd-sexta').checked, carnaval:document.getElementById('cd-carnaval').checked, corpus:document.getElementById('cd-corpus').checked, bahia:document.getElementById('cd-bahia').checked, servidor:document.getElementById('cd-servidor').checked, recesso:document.getElementById('cd-recesso').checked, extras };
+}
+function cdAtualizar(){
+  const box = document.getElementById('cd-resultado'); if(!box) return;
+  const regime = parseInt(document.getElementById('cd-regime').value,10);
+  const preset = CD_ESTADO.preset!=null ? CD_PRAZOS[CD_ESTADO.preset] : null;
+  const marc = (document.querySelector('input[name=cd-marc]:checked')||{value:'1'}).value;
+  let mult = regime===1 && marc.startsWith('2') ? 2 : 1;
+  const avisos = [];
+  if(mult>1 && preset && preset.proprio){ mult = 1; avisos.push('O prazo escolhido é fixado em lei para o próprio ente público (ou tem regra especial): o dobro não foi aplicado.'); }
+  if(mult>1 && preset && preset.juizado){ mult = 1; avisos.push('Nos Juizados Especiais não há prazo diferenciado para a Fazenda Pública: o dobro não foi aplicado.'); }
+  if(mult>1 && marc==='2l') avisos.push('O dobro para litisconsortes só vale em processo físico — se os autos são eletrônicos, escolha "prazo simples".');
+  const r = cdCalcularPrazo({ termo:document.getElementById('cd-data').value, quantidade:parseFloat(document.getElementById('cd-qtd').value), unidade:document.getElementById('cd-unidade').value, regime, origem:document.getElementById('cd-origem').value, mult, opc:cdLerOpcoes() });
+  if(!r.ok){ box.innerHTML = `<div class="hint">${escapeHtml(r.erro)}</div>`; return; }
+  CD_ESTADO.ultimo = r;
+  const un = document.getElementById('cd-unidade').value;
+  const efetivo = regime===1 ? `${document.getElementById('cd-qtd').value} × ${mult} = ${r.n} dias úteis` : `${r.n} ${un}`;
+  const linhas = [];
+  r.contados.forEach((iso,i)=>linhas.push(`<tr><td>${cdFmt(iso)}</td><td>${cdSemana(iso)}</td><td>dia ${i+1} de ${r.n}</td></tr>`));
+  const todas = r.contados.map(iso=>({iso, txt:null})).concat(r.ignorados.map(x=>({iso:x.iso, txt:x.motivo})));
+  const tabela = todas.length ? todas.sort((a,b)=>a.iso.localeCompare(b.iso)).map(x=> x.txt ? `<tr style="color:var(--ink-soft);"><td>${cdFmt(x.iso)}</td><td>${cdSemana(x.iso)}</td><td>não conta — ${escapeHtml(x.txt)}</td></tr>` : `<tr><td>${cdFmt(x.iso)}</td><td>${cdSemana(x.iso)}</td><td>dia ${r.contados.indexOf(x.iso)+1} de ${r.n}</td></tr>`).join('') : '';
+  const todosAvisos = avisos.concat(r.avisos);
+  const nomePrazo = preset ? preset.n : 'Prazo';
+  box.innerHTML = `<div class="panel" style="border-color:var(--gold-dark);">
+      <div style="font-size:12px; color:var(--ink-soft);">Último dia do prazo</div>
+      <div style="font-size:22px; font-weight:700; color:var(--gold-dark);">${cdFmt(r.finalISO)} <span style="font-size:14px; font-weight:600;">(${cdSemana(r.finalISO)})</span></div>
+      <div class="hint" style="margin-top:6px;">Prazo: ${efetivo}. A contagem começa em ${cdFmt(r.dia1)} (${cdSemana(r.dia1)}) — o dia do começo é excluído e o do vencimento incluído.</div>
+      ${r.passos.map(t=>`<div class="hint">• ${escapeHtml(t)}</div>`).join('')}
+      ${todosAvisos.map(a=>`<div class="hint" style="background:#fff3cd; border:1px solid #ffe08a; padding:8px; border-radius:6px; margin-top:6px; color:#7a5c00;">⚠️ ${escapeHtml(a)}</div>`).join('')}
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="btn btn-gold btn-sm" onclick="cdCriarPrazo()">Criar prazo com este vencimento</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="cdCopiarResumo()">Copiar resumo</button>
+      </div>
+      ${tabela ? `<details style="margin-top:10px;"><summary style="cursor:pointer; font-size:12.5px;">Memória da contagem (dia a dia)</summary><div style="overflow-x:auto; margin-top:6px;"><table><thead><tr><th>Data</th><th>Dia</th><th>Situação</th></tr></thead><tbody>${tabela}</tbody></table></div></details>` : ''}
+    </div>`;
+  CD_ESTADO.nome = nomePrazo;
+}
+function cdCriarPrazo(){
+  const r = CD_ESTADO.ultimo; if(!r) return;
+  openPrazoForm();
+  setTimeout(()=>{ const v=document.getElementById('prf-venc'), d=document.getElementById('prf-desc'); if(v) v.value = r.finalISO; if(d && !d.value) d.value = CD_ESTADO.nome || ''; }, 60);
+}
+function cdCopiarResumo(){
+  const r = CD_ESTADO.ultimo; if(!r) return;
+  const txt = `${CD_ESTADO.nome||'Prazo'}: termo inicial ${cdFmt(r.termo)}; contagem a partir de ${cdFmt(r.dia1)}; último dia ${cdFmt(r.finalISO)} (${cdSemana(r.finalISO)}).`;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(()=>showToast('Resumo copiado.')).catch(()=>showToast(txt)); } else showToast(txt);
+}
+function cdAtualizarEntre(){
+  const box = document.getElementById('cd-e-resultado'); if(!box) return;
+  const r = cdEntreDatas(document.getElementById('cd-e-ini').value, document.getElementById('cd-e-fim').value, document.getElementById('cd-e-incl').checked, cdLerOpcoes());
+  if(!r){ box.innerHTML = ''; return; }
+  const sem = Math.floor(r.corridos/7), resto = r.corridos%7;
+  box.innerHTML = `<div class="panel">
+    <div class="irow"><span>Dias corridos</span><strong>${r.corridos}</strong></div>
+    <div class="irow"><span>Dias úteis (sem fins de semana, feriados e recesso marcado)</span><strong>${r.uteis}</strong></div>
+    <div class="irow"><span>Sábados e domingos</span><strong>${r.fds}</strong></div>
+    <div class="irow"><span>Feriados / suspensões em dias de semana</span><strong>${r.feriados}</strong></div>
+    <div class="irow"><span>Dias de recesso forense (úteis suspensos)</span><strong>${r.recesso}</strong></div>
+    <div class="irow"><span>Equivale a</span><strong>${sem} semana(s) e ${resto} dia(s)</strong></div>
+    ${r.inverso?'<div class="hint">A data inicial era posterior à final; o intervalo foi calculado do dia menor ao maior.</div>':''}
+    ${r.listaFeriados.length? `<details style="margin-top:8px;"><summary style="cursor:pointer; font-size:12.5px;">Feriados no período</summary><ul style="margin:6px 0 0 18px; font-size:12.5px;">${r.listaFeriados.map(t=>`<li>${escapeHtml(t)}</li>`).join('')}</ul></details>`:''}
+  </div>`;
+}
+
 let CALCULO_ATIVO = null;
 function renderCalculoJuridico(){
   const lista = document.getElementById('calculo-lista');
-  lista.innerHTML = `<div class="list-row" style="cursor:pointer; font-weight:700; color:var(--gold-dark);" onclick="selecionarCategoriaCalculo('nucleo')">🧮 Núcleo: Correção + Juros</div>` +
+  lista.innerHTML = `<div class="list-row" id="calc-item-contador" style="cursor:pointer; font-weight:700; color:var(--gold-dark);" onclick="selecionarCategoriaCalculo('contador')">⏱ Contador de dias</div><div class="list-row" style="cursor:pointer; font-weight:700; color:var(--gold-dark);" onclick="selecionarCategoriaCalculo('nucleo')">🧮 Núcleo: Correção + Juros</div>` +
     (isMaster()||isSocio()? `<div class="list-row" style="cursor:pointer; font-weight:700;" onclick="selecionarCategoriaCalculo('parametros')">⚙️ Parâmetros de Cálculo</div>` : '') +
     CALCULO_CATEGORIAS.map(c=>`<div class="list-row" style="cursor:pointer;" onclick="selecionarCategoriaCalculo('${c.id}')"><div>${escapeHtml(c.titulo)}</div></div>`).join('');
   if(CALCULO_ATIVO) selecionarCategoriaCalculo(CALCULO_ATIVO);
@@ -3490,6 +4665,7 @@ async function selecionarCategoriaCalculo(id){
   CALCULO_ATIVO = id;
   document.querySelectorAll('#calculo-lista .list-row').forEach(el=>el.classList.remove('active'));
   const box = document.getElementById('calculo-conteudo');
+  if(id==='contador'){ box.innerHTML = formularioContadorDias(); cdIniciarTela(); return; }
   if(id==='nucleo'){ box.innerHTML = formularioNucleoCorrecao(); return; }
   if(id==='parametros'){ box.innerHTML = '<div class="empty">Carregando...</div>'; box.innerHTML = await formularioParametrosCalculo(); return; }
   const cat = CALCULO_CATEGORIAS.find(c=>c.id===id);
@@ -6526,6 +7702,56 @@ function baixarProcuracaoWord(clienteId){
   if(advSelecionados.length===0){ showToast('Selecione ao menos um advogado.'); return; }
   const c = DB.clientes.find(x=>x.id===clienteId);
   baixarArquivoPost('/api/documentos/procuracao', { clienteId, advogadoIds: advSelecionados }, 'Procuracao - '+(c?c.nome:'cliente')+'.docx');
+}
+/* Termo de representação e autorização de acesso a informações previdenciárias (INSS — Anexo VI) */
+const INSS_BENEF = [
+  {rotulo:'Aposentadoria por Idade', locais:['rural','urbana']},
+  {rotulo:'Aposentadoria por Tempo de Contribuição'},
+  {rotulo:'Pensão por Morte Previdenciária', locais:['rural','urbana']},
+  {rotulo:'Auxílio-Reclusão', locais:['rural','urbano']},
+  {rotulo:'Salário Maternidade', locais:['rural','urbano']},
+  {rotulo:'Cópia de processos'},
+  {rotulo:'Extratos previdenciários'},
+  {rotulo:'Revisão de benefício'},
+  {rotulo:'Recurso à JRPS'},
+];
+const ROMANOS_INSS = ['I','II','III','IV','V','VI','VII','VIII','IX'];
+function openTermoInssForm(clienteId){
+  const c = DB.clientes.find(x=>x.id===clienteId); if(!c) return;
+  const advs = DB.usuarios.filter(u=>u.tipo==='socio'||u.tipo==='associado');
+  const padrao = advs.some(a=>a.id===(CURRENT_USER&&CURRENT_USER.id)) ? CURRENT_USER.id : (advs.length===1? advs[0].id : '');
+  const linhas = INSS_BENEF.map((b,i)=>`
+    <div class="inss-linha" style="padding:5px 0;border-bottom:1px solid var(--line,#eee);">
+      <label class="radio-opt"><input type="checkbox" class="inss-chk" data-i="${i}" onchange="inssMarcou(${i})"> <strong>${ROMANOS_INSS[i]}.</strong> ${escapeHtml(b.rotulo)}</label>
+      ${b.locais? `<span class="inss-locais" id="inss-loc-${i}" style="margin-left:10px;display:none;">${b.locais.map(l=>`<label class="radio-opt" style="margin-right:10px;"><input type="radio" name="inss-loc-${i}" value="${l}"> ${l}</label>`).join('')}</span>`:''}
+    </div>`).join('');
+  const body = `
+    <div class="field"><label>Advogado(s) representante(s)</label>
+      <div>${advs.map(a=>`<label class="radio-opt"><input type="checkbox" class="inss-adv" value="${a.id}" ${a.id===padrao?'checked':''}> ${escapeHtml(a.nome)}${a.oab? ' — OAB/BA '+escapeHtml(a.oab):''}</label>`).join('<br>')}</div>
+    </div>
+    <div class="field"><label>Serviço ou benefício</label>${linhas}</div>
+    <div class="hint">Nome, CPF, RG, endereço, advogado(a) e data entram sozinhos a partir do cadastro. Confira o CPF e o RG do cliente antes de imprimir. O termo segue o modelo oficial (Anexo VI da Portaria Conjunta nº 3/DIRAT/DIRBEN/INSS, de 2017).</div>`;
+  openModal('Termo de representação do INSS — '+c.nome, body, ()=>baixarTermoInss(clienteId));
+  const btn = document.getElementById('modal-save-btn'); if(btn) btn.textContent = '📥 Baixar em Word (.docx)';
+}
+function inssMarcou(i){
+  const chk = document.querySelector('.inss-chk[data-i="'+i+'"]');
+  const loc = document.getElementById('inss-loc-'+i);
+  if(loc) loc.style.display = chk.checked ? 'inline' : 'none';
+}
+function baixarTermoInss(clienteId){
+  const advogadoIds = Array.from(document.querySelectorAll('.inss-adv:checked')).map(el=>el.value);
+  if(advogadoIds.length===0){ showToast('Selecione ao menos um advogado.'); return; }
+  const beneficios = INSS_BENEF.map((b,i)=>{
+    const marcado = document.querySelector('.inss-chk[data-i="'+i+'"]').checked;
+    const r = b.locais ? document.querySelector('input[name="inss-loc-'+i+'"]:checked') : null;
+    return { marcado, local: r? r.value : '' };
+  });
+  if(!beneficios.some(b=>b.marcado)){ showToast('Marque ao menos um serviço ou benefício.'); return; }
+  const faltou = INSS_BENEF.findIndex((b,i)=>beneficios[i].marcado && b.locais && !beneficios[i].local);
+  if(faltou>=0){ showToast('Indique '+INSS_BENEF[faltou].locais.join(' ou ')+' em "'+INSS_BENEF[faltou].rotulo+'".'); return; }
+  const c = DB.clientes.find(x=>x.id===clienteId);
+  baixarArquivoPost('/api/documentos/termo-inss', { clienteId, advogadoIds, beneficios }, 'Termo de Representacao INSS - '+(c?c.nome:'cliente')+'.docx');
 }
 function numToWordsGroupPT(n){
   const units=['','um','dois','três','quatro','cinco','seis','sete','oito','nove'];

@@ -145,6 +145,88 @@ router.post('/procuracao', requireAuth, requireRole('master', 'socio', 'associad
   }
 });
 
+// Termo de representação e autorização de acesso a informações previdenciárias
+// (Anexo VI da Portaria Conjunta nº 3/DIRAT/DIRBEN/INSS, de 8/12/2017).
+// Usa o modelo oficial (templates/termo_inss_base.docx) e preenche automaticamente
+// os dados do cliente, do(s) advogado(s) e a data; o benefício é marcado na tela.
+const INSS_BENEFICIOS = [
+  { rotulo: 'Aposentadoria por Idade', locais: ['rural', 'urbana'] },
+  { rotulo: 'Aposentadoria por Tempo de Contribuição' },
+  { rotulo: 'Pensão por Morte Previdenciária', locais: ['rural', 'urbana'] },
+  { rotulo: 'Auxílio-Reclusão', locais: ['rural', 'urbano'] },
+  { rotulo: 'Salário Maternidade', locais: ['rural', 'urbano'] },
+  { rotulo: 'Cópia de processos' },
+  { rotulo: 'Extratos previdenciários' },
+  { rotulo: 'Revisão de benefício' },
+  { rotulo: 'Recurso à JRPS' },
+];
+
+function linhaBeneficioInss(def, sel) {
+  const marca = (on) => (on ? '(  X  )' : '(    )');
+  let t = `${marca(!!(sel && sel.marcado))} ${def.rotulo}`;
+  if (def.locais) {
+    const local = sel && sel.marcado ? sel.local : '';
+    t += '  ' + def.locais.map((l) => `${marca(local === l)} ${l}`).join('  ');
+  }
+  return D.run(t, { sizeHalfPt: 24 });
+}
+
+function introTermoInss(cliente, advogados) {
+  const sz = 24;
+  const cep = cliente.cep ? String(cliente.cep) : '';
+  const rua = [cliente.logradouro, cliente.numero ? `nº ${cliente.numero}` : '', cliente.complemento, cliente.bairro].filter(Boolean).join(', ');
+  const cidade = `${cliente.cidade || 'Jequié'}/${cliente.uf || 'BA'}`;
+  const r = (t, b) => D.run(t, { bold: !!b, sizeHalfPt: sz });
+  const partes = [
+    r('Eu, '), r((cliente.nome || '').toUpperCase(), true),
+    r(`, inscrito(a) no CPF nº ${T.formatCPF(cliente.cpf) || '—'}, RG nº ${cliente.rg || '—'}, residente e domiciliado(a) na ${rua || '—'}, no Município de ${cidade}${cep ? ', CEP ' + cep : ''}, representado(a) por `),
+  ];
+  advogados.forEach((a, i) => {
+    if (i > 0) partes.push(r(i === advogados.length - 1 ? ' e ' : ', '));
+    partes.push(r((a.nome || '').toUpperCase(), true));
+    partes.push(r(`, inscrito(a) na OAB/BA sob nº ${a.oab || '—'}`));
+  });
+  partes.push(r(', '), r('CONFIRO PODERES ESPECÍFICOS ', true));
+  partes.push(r('para me representar perante o INSS na solicitação do serviço ou benefício abaixo indicado e '));
+  partes.push(r('AUTORIZO', true));
+  partes.push(r(' a ter acesso apenas às informações pessoais necessárias a subsidiar o requerimento eletrônico do serviço ou benefício abaixo elencado:'));
+  return partes.join('');
+}
+
+router.post('/termo-inss', requireAuth, requireRole('master', 'socio', 'associado'), async (req, res) => {
+  const { clienteId, advogadoIds, beneficios } = req.body || {};
+  if (!clienteId) return res.status(400).json({ erro: 'Informe o cliente.' });
+  const sel = Array.isArray(beneficios) ? beneficios : [];
+  if (!sel.some((b) => b && b.marcado)) return res.status(400).json({ erro: 'Marque ao menos um serviço ou benefício.' });
+  for (let i = 0; i < INSS_BENEFICIOS.length; i++) {
+    const def = INSS_BENEFICIOS[i];
+    const b = sel[i];
+    if (b && b.marcado && def.locais && !def.locais.includes(b.local)) {
+      return res.status(400).json({ erro: `Indique ${def.locais.join(' ou ')} em "${def.rotulo}".` });
+    }
+  }
+  const carregado = await carregarClienteEAdvogados(req, res, clienteId, advogadoIds);
+  if (!carregado) return;
+  const { cliente, advogados } = carregado;
+  try {
+    const caminho = path.join(__dirname, '..', '..', 'templates', 'termo_inss_base.docx');
+    const zip = new PizZip(fs.readFileSync(caminho, 'binary'));
+    let xml = zip.file('word/document.xml').asText();
+    xml = xml.split('@@INTRO@@').join(introTermoInss(cliente, advogados));
+    INSS_BENEFICIOS.forEach((def, i) => { xml = xml.split(`@@B${i + 1}@@`).join(linhaBeneficioInss(def, sel[i])); });
+    xml = xml.split('@@DATA@@').join(D.run(`Jequié/BA, ${T.fmtDateExtenso(todayISO())}`, { sizeHalfPt: 24 }));
+    if (xml.includes('@@')) throw new Error('Marcador do termo não substituído.');
+    zip.file('word/document.xml', xml);
+    const buffer = zip.generate({ type: 'nodebuffer' });
+    res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    res.setHeader('Content-Disposition', `attachment; filename="Termo de Representacao INSS - ${(cliente.nome || '').replace(/[^\w\- ]/g, '')}.docx"`);
+    res.send(buffer);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ erro: 'Não foi possível gerar o documento.' });
+  }
+});
+
 router.post('/contrato', requireAuth, requireRole('master', 'socio', 'associado'), async (req, res) => {
   const { clienteId, advogadoIds, tipoProcesso, tipoValor, valor, percentual, parcelas, paragrafoMS, entrada, valoresParcelas } = req.body || {};
   if (!clienteId) return res.status(400).json({ erro: 'Informe o cliente.' });
